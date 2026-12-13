@@ -43,13 +43,10 @@
   .intro-hint{position:relative;color:#f5f1e3;letter-spacing:.35em;font-size:.8rem;text-transform:uppercase;animation:pulse 2.4s ease-in-out infinite;text-shadow:0 1px 10px rgba(0,0,0,.4)}
   @keyframes pulse{50%{opacity:.45}}
 
-  .tray{position:relative;width:min(88vw,440px);aspect-ratio:1.45;display:grid;place-items:center;border-radius:50%;
-    background:radial-gradient(ellipse at 50% 45%,#f4f4f1 0 55%,#d9d9d4 63%,#bdbdb7 66%,#ecece8 69%,#a9a9a2 73%,#e7e7e2 76%,#9d9d96 80%,transparent 81%);
-    filter:drop-shadow(0 22px 30px rgba(0,0,0,.35));animation:float 5s ease-in-out infinite}
+  .tray{position:relative;width:min(86vw,460px);display:grid;place-items:center;filter:drop-shadow(0 18px 26px rgba(0,0,0,.4));animation:float 5s ease-in-out infinite}
   @keyframes float{50%{transform:translateY(-8px)}}
-  .tray::before{content:"";position:absolute;inset:7%;border-radius:50%;border:2px dotted rgba(140,140,132,.55)}
 
-  .envelope{position:relative;width:68%;aspect-ratio:1.55;cursor:pointer;perspective:900px;outline:none}
+  .envelope{position:relative;width:100%;aspect-ratio:1.55;cursor:pointer;perspective:900px;outline:none}
   .envelope:focus-visible{box-shadow:0 0 0 3px #fff8}
   .env-back{position:absolute;inset:0;background:#f6f4ee;border-radius:3px;box-shadow:inset 0 0 0 1px #e4e1d8}
   .letter{position:absolute;left:7%;right:7%;top:8%;height:84%;background:var(--paper);border-radius:2px;box-shadow:0 1px 4px rgba(0,0,0,.12);display:grid;place-items:center;text-align:center;transition:transform 1s cubic-bezier(.6,0,.3,1) .55s;z-index:1}
@@ -73,10 +70,12 @@
   .envelope.open .letter{transform:translateY(-58%)}
 
   /* password gate */
-  #gate{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .6s ease, opacity .6s ease, margin .6s;margin-top:0}
-  #gate.show{grid-template-rows:1fr;opacity:1;margin-top:1.2rem}
-  #gate > div{overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:.7rem}
-  #gate.done{grid-template-rows:0fr;opacity:0;margin-top:0}
+  .gate-area{display:grid;place-items:center;margin-top:1rem;min-height:140px}
+  .gate-area > *{grid-area:1/1}
+  #gate{opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .6s, transform .6s, visibility .6s}
+  #gate.show{opacity:1;visibility:visible;transform:none}
+  #gate.done{opacity:0;visibility:hidden}
+  #gate > div{display:flex;flex-direction:column;align-items:center;gap:.7rem}
   #gate label{letter-spacing:.32em;font-size:.72rem;text-transform:uppercase;color:var(--olive);font-weight:600;padding-top:.3rem}
   #gate .row{display:flex;border:1.5px solid var(--sage);border-radius:999px;overflow:hidden;background:var(--paper)}
   #gate input{width:min(46vw,200px);padding:.65rem 1rem;border:0;background:transparent;color:var(--ink);font:inherit;font-size:1.05rem;letter-spacing:.15em;outline:none;text-align:center}
@@ -86,7 +85,7 @@
   .frame-label:empty,.invited-to:empty{display:none}
   .letter .for:empty{display:none}
   #details[hidden]{display:none}
-  .unlocked-note{margin-top:.6rem;font-style:italic;color:var(--olive);opacity:0;transition:opacity .8s}
+  .unlocked-note{font-style:italic;color:var(--olive);opacity:0;transition:opacity .8s}
   .unlocked-note.show{opacity:1}
   .shake{animation:shake .5s}
   @keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
@@ -125,8 +124,6 @@
   .dotted::before{content:"";position:absolute;inset:0;border:5px dotted var(--sage);border-radius:2px;opacity:.75}
   .details-link{display:block;margin:0 auto;color:var(--soft);text-decoration:none}
   .details-link .script{font-size:2rem}
-  .bow{width:120px;margin:.6rem auto 0;animation:sway 4s ease-in-out infinite;transform-origin:50% 25%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.12))}
-  @keyframes sway{50%{transform:rotate(3deg) translateY(3px)}}
 
   /* ---------- 2. save the date ---------- */
   #date{padding-bottom:4rem}
@@ -231,37 +228,20 @@
 <section id="invite">
   <div class="frame reveal" id="frame">
     <svg class="wave" aria-hidden="true"><path pathLength="1"/></svg>
-    <div class="frame-label" data-fill="frameLabel"></div>
     <div class="names script"><span data-fill="name1"></span> <span class="amp">&amp;</span> <span data-fill="name2"></span></div>
     <div class="married">are getting married</div>
     <div class="bigdate" data-fill="dateDots"></div>
-    <div class="invited-to" data-fill="invitedTo"></div>
     <div class="dotted" data-fill="message"></div>
     <button class="details-link" id="detailsBtn" type="button" aria-expanded="false" aria-controls="gate"><span class="script">Click for the details</span>
-      <svg class="bow" viewBox="0 0 160 170" aria-hidden="true">
-        <defs>
-          <linearGradient id="satin" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#f7f5ec"/><stop offset=".45" stop-color="#dcd9c8"/><stop offset=".7" stop-color="#f2f0e4"/><stop offset="1" stop-color="#c4c0aa"/>
-          </linearGradient>
-          <linearGradient id="satin2" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#e9e6d8"/><stop offset=".5" stop-color="#f8f6ee"/><stop offset="1" stop-color="#cfcbb6"/>
-          </linearGradient>
-        </defs>
-        <path d="M74 52 L52 160 L66 150 L74 165 L84 58 Z" fill="url(#satin2)" stroke="#bdb9a3" stroke-width="1"/>
-        <path d="M86 52 L112 158 L98 150 L92 166 L78 58 Z" fill="url(#satin2)" stroke="#bdb9a3" stroke-width="1"/>
-        <path d="M80 44 C60 20 22 8 10 22 C2 34 12 62 36 64 C54 66 70 58 80 50 Z" fill="url(#satin)" stroke="#bdb9a3" stroke-width="1"/>
-        <path d="M80 44 C100 20 138 8 150 22 C158 34 148 62 124 64 C106 66 90 58 80 50 Z" fill="url(#satin)" stroke="#bdb9a3" stroke-width="1"/>
-        <path d="M30 30 C46 30 62 38 74 46" fill="none" stroke="#cfcbb6" stroke-width="2"/>
-        <path d="M130 30 C114 30 98 38 86 46" fill="none" stroke="#cfcbb6" stroke-width="2"/>
-        <rect x="70" y="38" width="20" height="20" rx="6" fill="url(#satin2)" stroke="#bdb9a3" stroke-width="1"/>
-      </svg>
     </button>
+    <div class="gate-area">
     <form id="gate" autocomplete="off"><div>
       <label for="pw">Enter your password</label>
       <div class="row"><input id="pw" type="password" placeholder="••••••" aria-label="Password" autocapitalize="none" spellcheck="false" tabindex="-1"><button type="submit" tabindex="-1">Enter</button></div>
       <div class="err" id="pwErr" aria-live="polite"></div>
     </div></form>
     <div class="unlocked-note" id="unlockedNote" aria-live="polite"></div>
+    </div>
   </div>
 </section>
 
@@ -272,6 +252,7 @@
   <div class="wrap reveal">
     <div class="badge" data-fill="badge"></div>
     <div class="couple"><span data-fill="name1"></span> &amp; <span data-fill="name2"></span></div>
+    <div class="invited-to" data-fill="invitedTo" style="margin:.4rem auto .8rem;max-width:420px"></div>
     <div class="day" data-fill="dateLong"></div>
     <div class="venue script" data-fill="venueShort"></div>
     <button class="btn-line" id="calBtn" type="button">Add to calendar</button>
@@ -352,7 +333,7 @@
 
 <script>
 /* Always show the newest version: if the phone kept an old copy, reload once. */
-const BUILD = "2026-12-13g";
+const BUILD = "2026-12-13i";
 (function(){
   if(sessionStorage.getItem("checked-" + BUILD)) return;
   sessionStorage.setItem("checked-" + BUILD, "1");
@@ -463,12 +444,12 @@ const groupText = {
   ceremony: { inviteFor:"Ceremony Invitation", badge:"Invited to the Ceremony",
               frameLabel:"Ceremony Invitation", programTitle:"Ceremony Program",
               untilTop:"Until we", untilScript:"say I do",
-              invitedTo:"and request the pleasure of your company at their wedding ceremony",
+              invitedTo:"request the pleasure of your company at their wedding ceremony",
               rsvpText:"Please let us know if you can join us for our ceremony." },
   full:     { inviteFor:"Ceremony & Reception", badge:"Invited to the Ceremony & Reception",
               frameLabel:"Ceremony & Reception Invitation", programTitle:"Program",
               untilTop:"Until our", untilScript:"forever begins",
-              invitedTo:"and request the pleasure of your company at their wedding ceremony and reception",
+              invitedTo:"request the pleasure of your company at their wedding ceremony and reception",
               rsvpText:"Please let us know if you can join us for our ceremony and reception." }
 };
 function fillAll(){
