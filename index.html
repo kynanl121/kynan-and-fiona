@@ -53,7 +53,9 @@
   .letter{position:absolute;left:7%;right:7%;top:8%;height:84%;background:var(--paper);border-radius:2px;box-shadow:0 1px 4px rgba(0,0,0,.12);display:grid;place-items:center;text-align:center;transition:transform 1s cubic-bezier(.6,0,.3,1) .55s;z-index:1}
   .letter .script{font-size:clamp(1.3rem,5vw,1.9rem);color:var(--olive)}
   .letter .caps{font-size:.5rem;color:var(--soft)}
-  .letter .for{display:block;margin-top:.15rem;font-size:.42rem;letter-spacing:.3em;color:var(--sage)}
+  .letter .for{display:block;margin-top:.45rem;padding-top:.4rem;border-top:1px solid #ddd9c8;font-size:.5rem;letter-spacing:.32em;color:var(--olive);font-weight:600}
+  .frame-label{letter-spacing:.38em;font-size:.72rem;text-transform:uppercase;color:var(--olive);font-weight:600;margin-bottom:1.1rem}
+  .frame-label::after{content:"";display:block;width:46px;height:1px;background:var(--sage);margin:.8rem auto 0;opacity:.7}
   .env-front{position:absolute;inset:0;z-index:2;pointer-events:none}
   .env-front i{position:absolute;inset:0;background:#fbfaf6}
   .env-front .l{clip-path:polygon(0 0,52% 56%,0 100%);background:#f3f1ea}
@@ -251,6 +253,7 @@
 <section id="invite">
   <div class="frame reveal" id="frame">
     <svg class="wave" aria-hidden="true"><path pathLength="1"/></svg>
+    <div class="frame-label" data-fill="frameLabel"></div>
     <div class="names script"><span data-fill="name1"></span> <span class="amp">&amp;</span> <span data-fill="name2"></span></div>
     <div class="married">are getting married</div>
     <div class="bigdate" data-fill="dateDots"></div>
@@ -305,7 +308,7 @@
       <div><b id="cd-m">00</b><span>Minutes</span></div>
       <div><b id="cd-s">00</b><span>Seconds</span></div>
     </div>
-    <div class="until">Until our <span class="script">forever begins</span></div>
+    <div class="until"><span data-fill="untilTop"></span> <span class="script" data-fill="untilScript"></span></div>
   </div>
 </section>
 
@@ -320,7 +323,7 @@
 <!-- ================= 5. PROGRAM ================= -->
 <section id="program">
   <div class="wrap">
-    <h2 class="script reveal">Program</h2>
+    <h2 class="script reveal" data-fill="programTitle"></h2>
     <div class="timeline" id="timeline"><svg class="path" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1"/></svg></div>
   </div>
 </section>
@@ -347,6 +350,7 @@
 <section id="rsvp">
   <div class="wrap reveal">
     <h2 class="script">Kindly Reply</h2>
+    <div class="badge" data-fill="badge" style="margin:0 0 1rem"></div>
     <p data-fill="rsvpText"></p>
     <p class="deadline" data-fill="rsvpBy"></p>
     <a class="btn-line" id="rsvpBtn" target="_blank" rel="noopener">RSVP</a>
@@ -359,6 +363,18 @@
   <div class="caps" data-fill="dateDots"></div>
 </footer>
 
+<script>
+/* Always show the newest version: if the phone kept an old copy, reload once. */
+const BUILD = "2026-12-13d";
+(function(){
+  if(sessionStorage.getItem("checked-" + BUILD)) return;
+  sessionStorage.setItem("checked-" + BUILD, "1");
+  fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text()).then(t => {
+    const m = t.match(/const BUILD = "([^"]+)"/);
+    if(m && m[1] !== BUILD && !sessionStorage.getItem("checked-" + m[1])) location.replace(location.pathname + "?v=" + m[1]);
+  }).catch(()=>{});
+})();
+</script>
 <script>
 /* =====================================================================
    EDIT YOUR DETAILS HERE
@@ -457,10 +473,14 @@ const fills = {
 };
 let GROUP = "ceremony";
 const groupText = {
-  ceremony: { inviteFor:"Ceremony", badge:"Invited to the Ceremony",
+  ceremony: { inviteFor:"Ceremony Invitation", badge:"Invited to the Ceremony",
+              frameLabel:"Ceremony Invitation", programTitle:"Ceremony Program",
+              untilTop:"Until we", untilScript:"say I do",
               invitedTo:"and request the pleasure of your company at their wedding ceremony",
               rsvpText:"Please let us know if you can join us for our ceremony." },
   full:     { inviteFor:"Ceremony & Reception", badge:"Invited to the Ceremony & Reception",
+              frameLabel:"Ceremony & Reception Invitation", programTitle:"Program",
+              untilTop:"Until our", untilScript:"forever begins",
               invitedTo:"and request the pleasure of your company at their wedding ceremony and reception",
               rsvpText:"Please let us know if you can join us for our ceremony and reception." }
 };
