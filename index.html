@@ -163,6 +163,7 @@
   #countdown .until .script{font-family:var(--script);display:block;text-transform:none;letter-spacing:0;font-size:1.6em;margin-top:-.2rem}
   #countdown.empty-photo{background:linear-gradient(rgba(74,52,46,.42),rgba(52,36,33,.58)),url(photos/envelope-bg.jpg?v=tulips) center/cover}
   #countdown.empty-photo .ph{background:none}
+  #countdown.empty-photo .shade{display:none}
 
   /* ---------- 4. location ---------- */
 
@@ -407,7 +408,7 @@
 
 <script>
 /* Always show the newest version: if the phone kept an old copy, reload once. */
-const BUILD = "2026-12-13z";
+const BUILD = "2026-12-14a";
 (function(){
   if(sessionStorage.getItem("checked-" + BUILD)) return;
   sessionStorage.setItem("checked-" + BUILD, "1");
@@ -448,7 +449,7 @@ const WEDDING = {
       name: "The Ceremony",
       when: "12:00 PM",
       venue: "St Stephen's, Willoughby",
-      blurb: "Join us as we say our vows, followed by photos and lunch together.",
+      blurb: "Come and witness as we make our vows before God.",
       dress: "Dress code: formal",
       mapLink: "https://www.google.com/maps/search/?api=1&query=St+Stephen%27s+Church+Willoughby+NSW",
       photo: "venue"
@@ -515,12 +516,12 @@ const groupText = {
   ceremony: { inviteFor:"Ceremony Invitation", badge:"Invited to the Ceremony",
               frameLabel:"Ceremony Invitation", programTitle:"Ceremony Program",
               untilTop:"Until we", untilScript:"say I do",
-              invitedTo:"request the pleasure of your company at their wedding ceremony",
+              invitedTo:"we would love you to join us",
               rsvpText:"Please let us know if you can join us for our ceremony." },
   full:     { inviteFor:"Ceremony & Reception", badge:"Invited to the Ceremony & Reception",
               frameLabel:"Ceremony & Reception Invitation", programTitle:"Program",
               untilTop:"Until our", untilScript:"forever begins",
-              invitedTo:"request the pleasure of your company at their wedding ceremony and reception",
+              invitedTo:"we would love you to join us",
               rsvpText:"Please let us know if you can join us for our ceremony and reception." }
 };
 function fillAll(){
