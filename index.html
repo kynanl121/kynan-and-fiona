@@ -48,31 +48,36 @@
 
   .envelope{position:relative;width:100%;aspect-ratio:1.55;cursor:pointer;perspective:900px;outline:none}
   .envelope:focus-visible{box-shadow:0 0 0 3px #fff8}
-  .env-back{position:absolute;inset:0;background:#f6f4ee;border-radius:3px;box-shadow:inset 0 0 0 1px #e4e1d8}
-  .letter{position:absolute;left:7%;right:7%;top:8%;height:84%;background:var(--paper);border-radius:2px;box-shadow:0 1px 4px rgba(0,0,0,.12);display:grid;place-items:center;text-align:center;transition:transform 1s cubic-bezier(.6,0,.3,1) .55s;z-index:1}
-  .letter .script{font-size:clamp(1.3rem,5vw,1.9rem);color:var(--olive)}
-  .letter .caps{font-size:.5rem;color:var(--soft)}
+  .envelope{--tex:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/></svg>");--fib:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.012 .2' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .38 0 0 0 0 .24 0 0 0 .35 0'/></filter><rect width='100%25' height='100%25' filter='url(%23f)' opacity='.45'/></svg>");--age:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(120,84,46,.22) 100%)}
+  .env-back{position:absolute;inset:0;background:var(--tex),var(--age),#e2d2b4;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(120,90,55,.25)}
+  .letter{position:absolute;left:7%;right:7%;top:8%;height:84%;background:var(--tex),var(--fib),radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(140,100,55,.2) 100%),#f1e7d2;box-shadow:0 1px 4px rgba(60,40,20,.2);display:grid;place-items:center;text-align:center;transition:transform 1s cubic-bezier(.6,0,.3,1) .55s;z-index:1}
+  .letter .script{font-size:clamp(1.3rem,5vw,1.9rem);color:#4b3a29}
+  .letter::before{content:"";position:absolute;inset:7%;border:1px solid rgba(110,80,48,.35);outline:1px solid rgba(110,80,48,.2);outline-offset:3px;pointer-events:none}
+  .letter .caps{font-size:.5rem;color:#7a6650}
   .letter .for{display:block;margin-top:.45rem;padding-top:.4rem;border-top:1px solid #ddd9c8;font-size:.5rem;letter-spacing:.32em;color:var(--olive);font-weight:600}
   .frame-label{letter-spacing:.38em;font-size:.72rem;text-transform:uppercase;color:var(--olive);font-weight:600;margin-bottom:1.1rem}
   .frame-label::after{content:"";display:block;width:46px;height:1px;background:var(--sage);margin:.8rem auto 0;opacity:.7}
   .env-front{position:absolute;inset:0;z-index:2;pointer-events:none}
-  .env-front i{position:absolute;inset:0;background:#fbfaf6}
-  .env-front .l{clip-path:polygon(0 0,52% 56%,0 100%);background:#f3f1ea}
-  .env-front .r{clip-path:polygon(100% 0,48% 56%,100% 100%);background:#f3f1ea}
-  .env-front .b{clip-path:polygon(0 100%,50% 46%,100% 100%);background:#fbfaf6;filter:drop-shadow(0 -1px 0 #e3e0d6)}
-  .flap{position:absolute;left:0;right:0;top:0;height:62%;z-index:3;transform-origin:top center;transition:transform .8s cubic-bezier(.5,0,.3,1),z-index 0s .4s;transform-style:preserve-3d}
-  .flap i{position:absolute;inset:0;background:#f8f6f0;clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.08))}
-  .seal{position:absolute;left:50%;top:62%;width:17%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:4;isolation:isolate;display:grid;place-items:center;
+  .env-front i{position:absolute;inset:0}
+  .env-front .l{clip-path:polygon(0 0,52% 52%,0 100%);background:var(--tex),var(--fib),linear-gradient(90deg,rgba(120,84,46,.18),transparent 40%),#dfcdac}
+  .env-front .r{clip-path:polygon(100% 0,48% 52%,100% 100%);background:var(--tex),var(--fib),linear-gradient(270deg,rgba(120,84,46,.18),transparent 40%),#dfcdac}
+  .env-front .b{clip-path:polygon(0 100%,50% 44%,100% 100%);background:var(--tex),var(--fib),linear-gradient(0deg,rgba(120,84,46,.2),transparent 45%),#e6d7ba;filter:drop-shadow(0 -1px 0 rgba(110,80,48,.3))}
+  .flap{position:absolute;left:0;right:0;top:0;height:56%;z-index:3;transform-origin:top center;transition:transform .8s cubic-bezier(.5,0,.3,1),z-index 0s .4s;transform-style:preserve-3d}
+  .flap i{position:absolute;inset:0;background:var(--tex),var(--fib),linear-gradient(180deg,rgba(120,84,46,.16),transparent 35%),#e5d5b7;clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 2px 2px rgba(70,45,20,.22))}
+  .twine{position:absolute;left:50%;top:-2%;bottom:-2%;width:7px;margin-left:-3.5px;z-index:4;border-radius:3px;background:repeating-linear-gradient(-55deg,#b89a72 0 3px,#8f7250 3px 5px,#c9ad85 5px 7px);box-shadow:0 1px 2px rgba(60,40,20,.35);transition:opacity .4s}
+  .envelope.cut .twine{opacity:0}
+  .seal{position:absolute;left:50%;top:50%;width:18%;z-index:5;aspect-ratio:1;transform:translate(-50%,-50%);isolation:isolate;display:grid;place-items:center;
     border-radius:53% 47% 51% 45% / 47% 53% 46% 54%;
     background:radial-gradient(circle at 30% 26%,#fdf7f2 0,#f1e4da 28%,#e6d3c6 62%,#d7c0b1 100%);
     box-shadow:0 3px 7px rgba(70,50,40,.28),inset -3px -4px 7px rgba(150,115,98,.35),inset 3px 3px 6px rgba(255,255,255,.85);
     color:#cfb3a2;font-family:var(--script);font-size:clamp(1.05rem,4.3vw,1.5rem);line-height:1;padding-top:.08em;
     text-shadow:-1px -1px 0 rgba(150,112,96,.55),1px 1px 0 rgba(255,255,255,.95),0 0 6px rgba(255,255,255,.5);
     transition:opacity .4s, transform .4s}
-  .seal::before{content:"";position:absolute;inset:13%;border-radius:50%;z-index:-1;
+  .seal::before{content:"";position:absolute;inset:11%;border-radius:50%;z-index:-1;
     box-shadow:inset 2px 2px 3px rgba(140,105,90,.4),inset -1px -1px 2px rgba(255,255,255,.9),1px 1px 1px rgba(255,255,255,.8),-1px -1px 1px rgba(160,125,108,.25)}
   .seal::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;opacity:.45;
     background:linear-gradient(125deg,transparent 30%,rgba(255,255,255,.75) 45%,transparent 58%),radial-gradient(circle at 70% 78%,rgba(255,240,235,.6),transparent 40%)}
+  .seal svg{width:80%;height:80%;overflow:visible}
   .envelope.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.6)}
   .envelope.open .flap{transform:rotateX(180deg);z-index:0}
   .envelope.open .letter{transform:translateY(-58%)}
@@ -226,7 +231,26 @@
       <div class="letter"><div><div class="script" data-fill="namesShort"></div><div class="caps" data-fill="dateDots"></div><div class="caps for" data-fill="inviteFor"></div></div></div>
       <div class="env-front"><i class="l"></i><i class="r"></i><i class="b"></i></div>
       <div class="flap"><i></i></div>
-      <div class="seal" data-fill="monogram"></div>
+      <div class="twine"></div>
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="lily" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf5"/><stop offset=".55" stop-color="#eedfd4"/><stop offset="1" stop-color="#dcc6b7"/></linearGradient>
+            <filter id="emboss" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="-1.2" dy="-1.2" stdDeviation=".6" flood-color="#fff" flood-opacity="1"/>
+              <feDropShadow dx="1.8" dy="2" stdDeviation="1.1" flood-color="#7d5a4a" flood-opacity=".7"/>
+            </filter>
+          </defs>
+          <g filter="url(#emboss)" fill="url(#lily)">
+            <path d="M50.5 47 C48.5 60 49.5 74 54 93" fill="none" stroke="url(#lily)" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M53 80 C45 75 37 67 33 57 C31 51 29.5 46 26.5 41 C33 44.5 38.5 51 42.5 57.5 C46.5 64 50 70 53.5 72.5 Z"/>
+            <path d="M51 76 C43 68 37 59 31 48" fill="none" stroke="#d9c3b4" stroke-width="1" stroke-linecap="round"/>
+            <path d="M47 47 C41.5 39 40.5 28 44.5 20 C47.5 14 53.5 9.5 60 8.5 C66.5 7.5 70.5 11 67 15 C64 18.5 64 25 63 32 C62 40 58 45.5 52 49.5 Z"/>
+            <path d="M46.5 22 C50 15.5 57 11.5 63.5 11.5 C58 15.5 52 19.5 46.5 22 Z" fill="#fffaf6"/>
+            <path d="M53 41 C53.5 35 54.5 30 56 26" fill="none" stroke="#f9efe7" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
     </div>
   </div>
   <div class="intro-hint" id="introHint">Tap the envelope</div>
@@ -341,7 +365,7 @@
 
 <script>
 /* Always show the newest version: if the phone kept an old copy, reload once. */
-const BUILD = "2026-12-13k";
+const BUILD = "2026-12-13l";
 (function(){
   if(sessionStorage.getItem("checked-" + BUILD)) return;
   sessionStorage.setItem("checked-" + BUILD, "1");
