@@ -75,19 +75,14 @@
   .envelope.open .liner-wrap{opacity:1}
   .liner{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
   .flap-paper{fill:#f4ecdc}
-  .seal{position:absolute;left:50%;top:50%;width:18%;z-index:5;aspect-ratio:1;transform:translate(-50%,-50%);isolation:isolate;display:grid;place-items:center;
-    border-radius:53% 47% 51% 45% / 47% 53% 46% 54%;
-    background:radial-gradient(circle at 30% 26%,#fdf7f2 0,#f1e4da 28%,#e6d3c6 62%,#d7c0b1 100%);
-    box-shadow:0 3px 7px rgba(70,50,40,.28),inset -3px -4px 7px rgba(150,115,98,.35),inset 3px 3px 6px rgba(255,255,255,.85);
-    color:#cfb3a2;font-family:var(--script);font-size:clamp(1.05rem,4.3vw,1.5rem);line-height:1;padding-top:.08em;
-    text-shadow:-1px -1px 0 rgba(150,112,96,.55),1px 1px 0 rgba(255,255,255,.95),0 0 6px rgba(255,255,255,.5);
-    transition:opacity .4s, transform .4s}
-  .seal::before{content:"";position:absolute;inset:11%;border-radius:50%;z-index:-1;
-    box-shadow:inset 2px 2px 3px rgba(140,105,90,.4),inset -1px -1px 2px rgba(255,255,255,.9),1px 1px 1px rgba(255,255,255,.8),-1px -1px 1px rgba(160,125,108,.25)}
-  .seal::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;opacity:.45;
-    background:linear-gradient(125deg,transparent 30%,rgba(255,255,255,.75) 45%,transparent 58%),radial-gradient(circle at 70% 78%,rgba(255,240,235,.6),transparent 40%)}
-  .seal svg{width:80%;height:80%;overflow:visible}
-  .envelope.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.6)}
+  .seal{position:absolute;left:50%;top:89%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;transition:transform .25s ease, opacity 0s .4s}
+  .seal img,.seal-back img{display:block;width:100%;height:100%}
+  .seal img{filter:drop-shadow(0 2px 2.5px rgba(70,45,35,.3))}
+  .seal-back{position:absolute;left:50%;top:96%;width:14%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity 0s .4s}
+  .seal-back img{filter:drop-shadow(0 -1px 0 rgba(255,250,245,.6)) drop-shadow(0 2px 2px rgba(70,45,35,.35))}
+  .envelope.open .seal-back{opacity:1}
+  .envelope.cut .seal{transform:translate(-50%,-50%) scale(.97)}
+  .envelope.open .seal{opacity:0}
   .envelope.open .flap{transform:scaleY(-1);z-index:0}
   .envelope.open .letter{transform:translateY(-58%)}
 
@@ -112,7 +107,6 @@
   .shake{animation:shake .5s}
   @keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
 
-  .envelope.cut .seal{opacity:0;transform:translate(-50%,-50%) translateY(60px) rotate(28deg) scale(.9);transition:transform .7s cubic-bezier(.5,0,.8,.4), opacity .7s}
 
   /* ---------- shared sections ---------- */
   section{position:relative;padding:5.5rem 1.4rem;text-align:center}
@@ -162,7 +156,7 @@
   .clock span{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;opacity:.9}
   #countdown .until{margin-top:1.8rem;font-size:clamp(1.3rem,5vw,1.8rem);letter-spacing:.12em;text-transform:uppercase}
   #countdown .until .script{font-family:var(--script);display:block;text-transform:none;letter-spacing:0;font-size:1.6em;margin-top:-.2rem}
-  #countdown.empty-photo{background:linear-gradient(rgba(74,52,46,.42),rgba(52,36,33,.58)),url(photos/envelope-bg.jpg?v=tulips) center/cover}
+  #countdown.empty-photo{background:linear-gradient(rgba(108,112,70,.62),rgba(78,82,50,.72)),url(photos/envelope-bg.jpg?v=tulips) center/cover}
   #countdown.empty-photo .ph{background:none}
   #countdown.empty-photo .shade{display:none}
 
@@ -219,6 +213,13 @@
   /* ---------- 7. rsvp ---------- */
   #rsvp p{color:var(--soft);font-size:1.2rem}
   #rsvp .deadline{margin-top:.6rem;font-style:italic}
+  /* ---------- 4. bible verse ---------- */
+  #verse{background:var(--ivory);padding:5rem 1.6rem}
+  .verse-orn{color:var(--wine);font-size:1.6rem;opacity:.8;margin-bottom:1.2rem}
+  .verse-text{font-family:var(--script);font-size:clamp(2rem,8vw,2.8rem);line-height:1.25;color:var(--wine);max-width:460px;margin:0 auto}
+  .verse-ref{margin-top:1.2rem;font-family:var(--caps);letter-spacing:.3em;text-transform:uppercase;font-size:.72rem;color:var(--soft)}
+  html[lang="ko"] .verse-text{font-size:clamp(1.4rem,5.5vw,1.9rem);line-height:1.6}
+
   /* ---------- 8. Q&A ---------- */
   #qa{text-align:left;padding-top:2.5rem}
   #qa h2{text-align:center;margin-bottom:.6rem}
@@ -298,7 +299,9 @@
             <g transform="translate(1550 0) scale(-1 1)"><path d="M598 352 C560 330 530 318 505 296 C478 272 452 262 420 240 C388 218 368 196 340 178 C305 156 280 140 250 116 C220 92 190 76 150 56" fill="none" stroke-width="7" stroke-linecap="round"/><ellipse cx="505.0" cy="284.8" rx="8.25" ry="12.75" transform="rotate(0.0 505.0 296.0)"/><ellipse cx="505.0" cy="284.8" rx="8.25" ry="12.75" transform="rotate(72.0 505.0 296.0)"/><ellipse cx="505.0" cy="284.8" rx="8.25" ry="12.75" transform="rotate(144.0 505.0 296.0)"/><ellipse cx="505.0" cy="284.8" rx="8.25" ry="12.75" transform="rotate(216.0 505.0 296.0)"/><ellipse cx="505.0" cy="284.8" rx="8.25" ry="12.75" transform="rotate(288.0 505.0 296.0)"/><circle cx="505.0" cy="296.0" r="5.7"/><ellipse cx="340.0" cy="167.5" rx="7.700000000000001" ry="11.9" transform="rotate(0.0 340.0 178.0)"/><ellipse cx="340.0" cy="167.5" rx="7.700000000000001" ry="11.9" transform="rotate(72.0 340.0 178.0)"/><ellipse cx="340.0" cy="167.5" rx="7.700000000000001" ry="11.9" transform="rotate(144.0 340.0 178.0)"/><ellipse cx="340.0" cy="167.5" rx="7.700000000000001" ry="11.9" transform="rotate(216.0 340.0 178.0)"/><ellipse cx="340.0" cy="167.5" rx="7.700000000000001" ry="11.9" transform="rotate(288.0 340.0 178.0)"/><circle cx="340.0" cy="178.0" r="5.3"/><ellipse cx="196.0" cy="73.0" rx="6.6000000000000005" ry="10.2" transform="rotate(0.0 196.0 82.0)"/><ellipse cx="196.0" cy="73.0" rx="6.6000000000000005" ry="10.2" transform="rotate(72.0 196.0 82.0)"/><ellipse cx="196.0" cy="73.0" rx="6.6000000000000005" ry="10.2" transform="rotate(144.0 196.0 82.0)"/><ellipse cx="196.0" cy="73.0" rx="6.6000000000000005" ry="10.2" transform="rotate(216.0 196.0 82.0)"/><ellipse cx="196.0" cy="73.0" rx="6.6000000000000005" ry="10.2" transform="rotate(288.0 196.0 82.0)"/><circle cx="196.0" cy="82.0" r="4.6"/><path d="M420 240 C404 214 418 192 440 198 C456 203 452 224 436 222" fill="none" stroke-width="5" stroke-linecap="round"/><path d="M250 116 C236 92 252 74 272 82" fill="none" stroke-width="5" stroke-linecap="round"/><path d="M560 330 C552 352 572 368 590 360" fill="none" stroke-width="5" stroke-linecap="round"/><path d="M0 0 C10 -16 28 -20 42 -12 C28 -1 13 4 0 0Z" transform="translate(560.0 334.0) rotate(150) scale(1)"/><path d="M0 0 C10 -16 28 -20 42 -12 C28 -1 13 4 0 0Z" transform="translate(470.0 282.0) rotate(200) scale(0.9)"/><path d="M0 0 C10 -16 28 -20 42 -12 C28 -1 13 4 0 0Z" transform="translate(455.0 252.0) rotate(140) scale(0.85)"/><path d="M0 0 C10 -16 28 -20 42 -12 C28 -1 13 4 0 0Z" transform="translate(385.0 214.0) rotate(205) scale(0.85)"/><path d="M0 0 C10 -16 28 -20 42 -12 C28 -1 13 4 0 0Z" transform="translate(300.0 152.0) rotate(145) scale(0.8)"/><path d="M0 0 C10 -16 28 -20 42 -12 C28 -1 13 4 0 0Z" transform="translate(275.0 130.0) rotate(210) scale(0.8)"/><path d="M0 0 C10 -16 28 -20 42 -12 C28 -1 13 4 0 0Z" transform="translate(225.0 100.0) rotate(140) scale(0.7)"/><path d="M0 0 C10 -16 28 -20 42 -12 C28 -1 13 4 0 0Z" transform="translate(160.0 62.0) rotate(200) scale(0.7)"/><path d="M0 0 C10 -16 28 -20 42 -12 C28 -1 13 4 0 0Z" transform="translate(120.0 40.0) rotate(150) scale(0.6)"/><circle cx="530" cy="262" r="4.5"/><circle cx="372" cy="170" r="4.5"/><circle cx="232" cy="70" r="4.5"/><circle cx="612" cy="320" r="4.5"/><path d="M150 56 C120 40 96 30 62 26" fill="none" stroke-width="5" stroke-linecap="round"/><ellipse cx="78.0" cy="23.2" rx="4.95" ry="7.6499999999999995" transform="rotate(0.0 78.0 30.0)"/><ellipse cx="78.0" cy="23.2" rx="4.95" ry="7.6499999999999995" transform="rotate(72.0 78.0 30.0)"/><ellipse cx="78.0" cy="23.2" rx="4.95" ry="7.6499999999999995" transform="rotate(144.0 78.0 30.0)"/><ellipse cx="78.0" cy="23.2" rx="4.95" ry="7.6499999999999995" transform="rotate(216.0 78.0 30.0)"/><ellipse cx="78.0" cy="23.2" rx="4.95" ry="7.6499999999999995" transform="rotate(288.0 78.0 30.0)"/><circle cx="78.0" cy="30.0" r="3.4"/><path d="M0 0 C10 -16 28 -20 42 -12 C28 -1 13 4 0 0Z" transform="translate(110.0 40.0) rotate(190) scale(0.6)"/><path d="M0 0 C10 -16 28 -20 42 -12 C28 -1 13 4 0 0Z" transform="translate(95.0 22.0) rotate(165) scale(0.55)"/></g>
           </g>
         </svg>
+        <div class="seal-back" aria-hidden="true"><img src="photos/seal-back.png?v=2" alt=""></div>
         <svg class="flap-svg flap-back" viewBox="0 0 1550 560" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L1550 0 L820 536 Q775 566 730 536 Z" fill="#efe6d3"/><path d="M0 0 L1550 0 L820 536 Q775 566 730 536 Z" fill="#f7f0e3" transform="translate(775 0) scale(.9 .86) translate(-775 0)"/></svg>
+      <div class="seal" aria-hidden="true"><img src="photos/seal.png?v=1" alt=""></div>
       </div>
       <div class="liner-wrap"><svg class="liner" viewBox="0 0 1674 1200" preserveAspectRatio="none" aria-hidden="true">
         <path d="M120 80 H1554 V1200 H120Z" fill="#f3ecdd" stroke="#d8cbb2" stroke-width="2"/>
@@ -310,25 +313,6 @@
         <text x="837" y="570" text-anchor="middle" style="font-family:'Carattere',cursive;font-size:156px" fill="#5b2328" class="liner-names" data-fill="namesShort"></text>
         <text x="837" y="664" text-anchor="middle" style="font-family:'Cormorant Garamond',serif;font-size:44px;letter-spacing:14px" fill="#5b2328" class="liner-date" data-fill="dateDots"></text>
       </svg></div>
-      <div class="seal" aria-hidden="true">
-        <svg viewBox="0 0 100 100">
-          <defs>
-            <linearGradient id="lily" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf5"/><stop offset=".55" stop-color="#eedfd4"/><stop offset="1" stop-color="#dcc6b7"/></linearGradient>
-            <filter id="emboss" x="-20%" y="-20%" width="140%" height="140%">
-              <feDropShadow dx="-1.2" dy="-1.2" stdDeviation=".6" flood-color="#fff" flood-opacity="1"/>
-              <feDropShadow dx="1.8" dy="2" stdDeviation="1.1" flood-color="#7d5a4a" flood-opacity=".7"/>
-            </filter>
-          </defs>
-          <g filter="url(#emboss)" fill="url(#lily)">
-            <path d="M50.5 47 C48.5 60 49.5 74 54 93" fill="none" stroke="url(#lily)" stroke-width="4.2" stroke-linecap="round"/>
-            <path d="M53 80 C45 75 37 67 33 57 C31 51 29.5 46 26.5 41 C33 44.5 38.5 51 42.5 57.5 C46.5 64 50 70 53.5 72.5 Z"/>
-            <path d="M51 76 C43 68 37 59 31 48" fill="none" stroke="#d9c3b4" stroke-width="1" stroke-linecap="round"/>
-            <path d="M47 47 C41.5 39 40.5 28 44.5 20 C47.5 14 53.5 9.5 60 8.5 C66.5 7.5 70.5 11 67 15 C64 18.5 64 25 63 32 C62 40 58 45.5 52 49.5 Z"/>
-            <path d="M46.5 22 C50 15.5 57 11.5 63.5 11.5 C58 15.5 52 19.5 46.5 22 Z" fill="#fffaf6"/>
-            <path d="M53 41 C53.5 35 54.5 30 56 26" fill="none" stroke="#f9efe7" stroke-width="2.6" stroke-linecap="round"/>
-          </g>
-        </svg>
-      </div>
     </div>
   </div>
   <div class="intro-hint" id="introHint">Tap the envelope</div>
@@ -398,6 +382,15 @@
   </div>
 </section>
 
+<!-- ================= 4. BIBLE VERSE ================= -->
+<section id="verse">
+  <div class="wrap reveal">
+    <div class="verse-orn" aria-hidden="true">&#10086;</div>
+    <p class="verse-text" data-fill="verseText"></p>
+    <p class="verse-ref" data-fill="verseRef"></p>
+  </div>
+</section>
+
 <!-- ================= 5. PROGRAM ================= -->
 <section id="program">
   <div class="wrap">
@@ -455,7 +448,7 @@
 
 <script>
 /* Always show the newest version: if the phone kept an old copy, reload once. */
-const BUILD = "2026-12-14d";
+const BUILD = "2026-12-14e";
 (function(){
   if(sessionStorage.getItem("checked-" + BUILD)) return;
   sessionStorage.setItem("checked-" + BUILD, "1");
@@ -477,6 +470,9 @@ const WEDDING = {
   // Date and start time. Keep this exact format: YYYY-MM-DDTHH:MM:SS
   // then your time zone (+11:00 is Sydney in summer, +10:00 in winter).
   dateTime: "2027-08-28T12:00:00+10:00",
+  // Bible verse shown after the countdown. Put the verse and its reference here.
+  verseText: "[Bible verse]",
+  verseRef: "[Book chapter:verse]",
   message: "You didn't receive this invitation by chance. On this special day, we truly hope you'll be with us.",
   rsvpLink: "",                 // paste your Google Form link here
   rsvpBy: "Please reply by 25 January 2027",
@@ -596,7 +592,7 @@ const KO = {
   "RSVP": "참석 회신", "RSVP opening soon": "회신 양식은 곧 열립니다",
   "Q & A": "자주 묻는 질문",
   "For all our guests who may have questions, please see the Q&A below first!": "궁금하신 점이 있으시면 아래 질문과 답변을 먼저 확인해 주세요!",
-  "Home": "홈", "Countdown": "카운트다운",
+  "Home": "홈", "Countdown": "카운트다운", "Verse": "말씀",
   "When do we need to RSVP by?": "회신은 언제까지 해야 하나요?",
   "Please RSVP by 25 January 2027 so we can finalise our numbers.": "인원 확정을 위해 2027년 1월 25일까지 회신 부탁드립니다.",
   "Can I bring a plus one?": "동반인과 함께 가도 되나요?",
@@ -652,6 +648,7 @@ const fills = {
   dateDots: `${d.day}.${d.month}.${d.year}`,
   dateLong: longD,
   venueShort: WEDDING.events.ceremony.venue.split(",")[0],
+  verseText: WEDDING.verseText, verseRef: WEDDING.verseRef,
   message: WEDDING.message, rsvpBy: WEDDING.rsvpBy
 };
 let GROUP = null;
@@ -696,8 +693,8 @@ loadPhotos(document);
     if(busy) return; busy = true;
     $("#introHint").style.visibility = "hidden";
     $(".intro-title").classList.add("hide");
-    env.classList.add("cut");                                      // seal lifts away
-    setTimeout(() => env.classList.add("open"), 450);             // flap lifts, card rises
+    env.classList.add("cut");                                      // seal is pressed as the flap is lifted
+    setTimeout(() => env.classList.add("open"), 250);             // flap lifts with the seal on it, card rises
     setTimeout(() => { $("#intro").classList.add("gone"); document.body.classList.remove("locked"); window.scrollTo(0,0); }, 3800);
   };
   env.addEventListener("click", openUp);
@@ -837,6 +834,7 @@ $("#printBtn").addEventListener("click", () => {
 const NAV = [
   { id: "date", label: "Home" },
   { id: "countdown", label: "Countdown" },
+  { id: "verse", label: "Verse" },
   { id: "program", label: "Program" },
   { id: "booth", label: "Photobooth" },
   { id: "rsvp", label: "RSVP" },
