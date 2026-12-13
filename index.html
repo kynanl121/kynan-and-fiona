@@ -7,7 +7,7 @@
 <meta name="description" content="A wedding invitation. Tap the envelope to open.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Carattere&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Carattere&family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --ivory:#efe6d6;
@@ -19,9 +19,9 @@
     --olive:#5d6148;
     --olive-dk:#464a35;
     --gold:#b4a77d;
-    --script:'Carattere', cursive;
-    --caps:'Cormorant Garamond', Georgia, serif;
-    --serif:'Cormorant Garamond', Georgia, serif;
+    --script:'Carattere','Nanum Myeongjo', cursive;
+    --caps:'Cormorant Garamond','Nanum Myeongjo', Georgia, serif;
+    --serif:'Cormorant Garamond','Nanum Myeongjo', Georgia, serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -30,7 +30,7 @@
   img{display:block;max-width:100%}
   button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   .script{font-family:var(--script);font-weight:400;line-height:1.1}
-  .caps,.intro-title,.intro-hint,.frame-label,.badge,.event .label,.event .when,#date .couple,#date .day,#countdown .until,.clock span,.btn-line,#gate label,#gate button,.print-btn,.strip .cap small{font-family:var(--caps)}
+  .caps,.intro-title,.intro-hint,.frame-label,.badge,#date .couple,#date .day,#countdown .until,.clock span,.btn-line,#gate label,#gate button,.print-btn,.strip .cap small{font-family:var(--caps)}
   .caps{letter-spacing:.32em;text-transform:uppercase;font-size:.78rem}
 
   /* ---------- INTRO: envelope ---------- */
@@ -166,20 +166,8 @@
   #countdown.empty-photo .ph{background:none}
   #countdown.empty-photo .shade{display:none}
 
-  /* ---------- 4. location ---------- */
-
   .invited-to{margin-top:1.2rem;font-size:1.15rem;color:var(--soft);font-style:italic}
   .badge{display:inline-block;margin:0 0 1.6rem;padding:.45rem 1.1rem;border:1px solid var(--sage);border-radius:999px;letter-spacing:.18em;font-size:.62rem;white-space:nowrap;text-transform:uppercase;color:var(--olive)}
-  .event{max-width:460px;margin:0 auto 4.5rem}
-  .event:last-child{margin-bottom:0}
-  .event .label{letter-spacing:.32em;font-size:.72rem;text-transform:uppercase;color:var(--sage)}
-  .event h3{font-family:var(--script);font-weight:400;font-size:clamp(2.4rem,9vw,3.1rem);line-height:1.1;margin:.2rem 0 .6rem}
-  .event .when{letter-spacing:.12em;text-transform:uppercase;font-size:.95rem}
-  .event .place{font-size:1.5rem;font-weight:600;margin-top:.6rem}
-  .event p{font-size:1.2rem;color:var(--soft);margin:.4rem auto 0}
-  .event .ph{margin:2rem auto 0;width:100%;aspect-ratio:4/3;border-radius:3px}
-  .event-sep{display:flex;align-items:center;justify-content:center;gap:1rem;margin:0 auto 4rem;color:var(--sage);font-family:var(--script);font-size:2rem}
-  .event-sep::before,.event-sep::after{content:"";width:60px;height:1px;background:var(--sage);opacity:.6}
 
   /* ---------- 5. program ---------- */
   .timeline{position:relative;max-width:440px;margin:0 auto}
@@ -192,6 +180,9 @@
   .timeline.in .t-dot,.timeline.in .t-text,.timeline.in .t-icon{opacity:1}
   .t-text .time{font-size:1.25rem;letter-spacing:.04em}
   .t-text .what{font-family:var(--script);font-size:1.9rem;line-height:1;color:var(--ink)}
+  .t-text .place{font-size:1.05rem;font-weight:600;line-height:1.25;margin-top:.45rem}
+  .t-text .note{font-size:.98rem;font-style:italic;line-height:1.3;margin-top:.25rem;opacity:.95}
+  .t-text .btn-pill{margin-top:.7rem;padding:.55rem 1rem;font-size:.6rem;letter-spacing:.24em;text-shadow:none}
   .t-icon svg{width:64px;height:64px;stroke:var(--ink);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
 
   /* ---------- 6. photobooth ---------- */
@@ -228,6 +219,45 @@
   /* ---------- 7. rsvp ---------- */
   #rsvp p{color:var(--soft);font-size:1.2rem}
   #rsvp .deadline{margin-top:.6rem;font-style:italic}
+  /* ---------- 8. Q&A ---------- */
+  #qa{text-align:left;padding-top:2.5rem}
+  #qa h2{text-align:center;margin-bottom:.6rem}
+  #qa .qa-intro{text-align:center;font-style:italic;color:var(--soft);font-size:1.15rem;margin:0 auto 2.8rem;max-width:400px}
+  .qa-item{max-width:500px;margin:0 auto 2.4rem}
+  .qa-item h3{font-family:var(--serif);font-weight:600;font-size:1.45rem;line-height:1.25;color:var(--wine);margin-bottom:.5rem}
+  .qa-item p{font-size:1.15rem;color:var(--ink);line-height:1.6}
+
+  /* ---------- top tabs + menu ---------- */
+  #topnav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:stretch;height:54px;background:rgba(239,230,214,.97);border-bottom:1px solid rgba(91,35,40,.15);transform:translateY(-100%);transition:transform .45s ease;padding-top:env(safe-area-inset-top)}
+  #topnav.show{transform:none}
+  #menuBtn{flex:none;width:54px;display:grid;place-items:center;background:none;border:0;padding:0;color:var(--ink);cursor:pointer}
+  #menuBtn svg{width:24px;height:24px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round}
+  .tabs{flex:1;display:flex;gap:1.6rem;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-right:1.4rem;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs a{flex:none;display:flex;align-items:center;position:relative;color:var(--ink);text-decoration:none;font-size:1.08rem;white-space:nowrap;opacity:.75;transition:opacity .3s,color .3s}
+  .tabs a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--wine);transform:scaleX(0);transition:transform .3s}
+  .tabs a.active{opacity:1;color:var(--wine)}
+  .tabs a.active::after{transform:scaleX(1)}
+  #details section, #details footer{scroll-margin-top:54px}
+  .lang-btn{flex:none;align-self:center;margin:0 .7rem 0 .3rem;padding:.3rem .7rem;border:1px solid var(--wine);background:transparent;color:var(--wine);font-family:var(--serif);font-size:.85rem;line-height:1.2;cursor:pointer;white-space:nowrap}
+  .gate-area > .lang-link{grid-area:2/1}
+  .lang-link{margin-top:.2rem;background:none;border:0;padding:.3rem .5rem;color:var(--ink);font-family:var(--serif);font-size:.95rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.85}
+  html[lang="ko"] .t-text .what,html[lang="ko"] h2.script,html[lang="ko"] .follow.script,html[lang="ko"] .booth .script,html[lang="ko"] #countdown .until .script{font-weight:400;letter-spacing:0}
+  html[lang="ko"] h2.script{font-size:clamp(2rem,8vw,2.8rem)}
+  html[lang="ko"] .t-text .what{font-size:1.45rem;line-height:1.25}
+  html[lang="ko"] #gate input::placeholder{font-family:var(--serif);font-size:1.05rem}
+  html[lang="ko"] .caps,html[lang="ko"] .badge{letter-spacing:.08em}
+  html[lang="ko"] body{word-break:keep-all}
+  #drawerShade{position:fixed;inset:0;z-index:60;background:rgba(40,34,30,.45);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+  #drawer{position:fixed;top:0;bottom:0;left:0;z-index:61;width:min(80vw,340px);background:var(--ivory);padding:calc(1.6rem + env(safe-area-inset-top)) 2rem 2rem;transform:translateX(-100%);transition:transform .4s ease;overflow-y:auto}
+  body.menu-open #drawer{transform:none}
+  body.menu-open #drawerShade{opacity:1;visibility:visible}
+  #drawer .close{position:absolute;top:calc(1rem + env(safe-area-inset-top));right:1rem;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:var(--ink);cursor:pointer}
+  #drawer .close svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.6}
+  #drawer .names{font-family:var(--script);font-size:2.6rem;color:var(--wine);line-height:1.1;margin:1.4rem 0 1.6rem}
+  #drawer nav a{display:block;padding:.75rem 0;font-size:1.35rem;color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(91,35,40,.1)}
+  #drawer nav a.active{color:var(--wine)}
+
   footer{padding:3rem 1rem 4rem;text-align:center;color:var(--soft)}
   footer .script{font-size:2.4rem;color:var(--ink)}
   .divider{width:70px;height:1px;background:var(--sage);margin:0 auto;opacity:.6}
@@ -318,11 +348,23 @@
       <div class="err" id="pwErr" aria-live="polite"></div>
     </div></form>
     <div class="unlocked-note" id="unlockedNote" aria-live="polite"></div>
+    <button class="lang-link" type="button" data-lang-toggle>한국어로 보기</button>
     </div>
   </div>
 </section>
 
 <div id="details" hidden>
+<header id="topnav">
+  <button id="menuBtn" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  <button class="lang-btn" type="button" data-lang-toggle>한국어</button>
+</header>
+<div id="drawerShade"></div>
+<aside id="drawer" aria-label="Menu">
+  <button class="close" id="menuClose" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="names" data-fill="namesShort"></div>
+  <nav id="drawerNav"></nav>
+</aside>
 
 <!-- ================= 2. SAVE THE DATE ================= -->
 <section id="date">
@@ -354,14 +396,6 @@
     </div>
     <div class="until"><span data-fill="untilTop"></span> <span class="script" data-fill="untilScript"></span></div>
   </div>
-</section>
-
-<!-- ================= 4. LOCATION ================= -->
-<section id="location">
-  <div class="wrap reveal">
-    <h2 class="script">Where &amp; When</h2>
-  </div>
-  <div id="events"></div>
 </section>
 
 <!-- ================= 5. PROGRAM ================= -->
@@ -403,6 +437,15 @@
   </div>
 </section>
 
+<!-- ================= 8. Q&A ================= -->
+<section id="qa">
+  <div class="wrap">
+    <h2 class="script reveal">Q &amp; A</h2>
+    <p class="qa-intro reveal">For all our guests who may have questions, please see the Q&amp;A below first!</p>
+    <div id="qaList"></div>
+  </div>
+</section>
+
 <footer>
   <div class="divider"></div>
   <div class="script" style="margin-top:1.4rem" data-fill="namesShort"></div>
@@ -412,7 +455,7 @@
 
 <script>
 /* Always show the newest version: if the phone kept an old copy, reload once. */
-const BUILD = "2026-12-14c";
+const BUILD = "2026-12-14d";
 (function(){
   if(sessionStorage.getItem("checked-" + BUILD)) return;
   sessionStorage.setItem("checked-" + BUILD, "1");
@@ -453,36 +496,51 @@ const WEDDING = {
       name: "The Ceremony",
       when: "12:00 PM",
       venue: "St Stephen's, Willoughby",
-      blurb: "Come and witness as we make our vows before God.",
-      mapLink: "https://www.google.com/maps/search/?api=1&query=St+Stephen%27s+Church+Willoughby+NSW",
-      photo: "venue"
+      mapLink: "https://www.google.com/maps/search/?api=1&query=St+Stephen%27s+Church+Willoughby+NSW"
     },
     reception: {
       name: "The Reception",
       when: "From 6:00 PM",
       venue: "Three Blue Ducks, Rosebery",
-      blurb: "An evening of dinner, celebration and dancing.",
-      mapLink: "https://www.google.com/maps/search/?api=1&query=Three+Blue+Ducks+Rosebery+NSW",
-      photo: "reception"
+      mapLink: "https://www.google.com/maps/search/?api=1&query=Three+Blue+Ducks+Rosebery+NSW"
     }
   },
 
-  // Program. "for" says who sees each line:
+  // Program. "for" says who sees each line.
+  // "place", "note" and "map" are optional extra lines under an item.
   //   "all" = everyone, "ceremony" = ceremony-only guests, "reception" = ceremony + reception guests
   program: [
-    { time: "12:00 PM", what: "Ceremony",          icon: "rings",  for: "all" },
+    { time: "12:30 PM", what: "Ceremony",          icon: "rings",  for: "all",
+      place: "St Stephen's, Willoughby", note: "Arrive from 12pm for a 12:30pm ceremony start", map: "ceremony" },
     { time: "1:00 PM",  what: "Photos",            icon: "camera", for: "all" },
-    { time: "1:30 PM",  what: "Lunch",             icon: "glass",  for: "all" },
-    { time: "6:00 PM",  what: "Reception",         icon: "cheers", for: "reception" },
+    { time: "1:30 PM",  what: "Lunch",             icon: "lunch",  for: "all" },
+    { time: "6:00 PM",  what: "Reception",         icon: "cheers", for: "reception",
+      place: "Three Blue Ducks, Rosebery", note: "Food will be served from 6pm", map: "reception" },
     { time: "6:30 PM",  what: "Dinner",            icon: "plate",  for: "reception" },
     { time: "9:00 PM",  what: "Dance floor opens", icon: "music",  for: "reception" }
+  ],
+  // Questions and answers. "for" works like the program: "all", "ceremony" or "reception".
+  qa: [
+    { q: "When do we need to RSVP by?", a: "Please RSVP by 25 January 2027 so we can finalise our numbers.", for: "all" },
+    { q: "Can I bring a plus one?", for: "ceremony",
+      a: "If you would like to bring a plus one to our ceremony, please get in touch with us." },
+    { q: "Can I bring a plus one?", for: "reception",
+      a: "If you would like to bring a plus one to our ceremony, please get in touch with us. For the reception, space is limited, so we can only accommodate the guests named on your invitation. Your guests will appear under your name when you RSVP. Thank you for understanding." },
+    { q: "Are kids invited?", for: "ceremony",
+      a: "Yes, little ones are very welcome at our ceremony." },
+    { q: "Are kids invited?", for: "reception",
+      a: "Yes, little ones are very welcome at our ceremony. While we love your little ones, our reception will be an adults-only celebration. We hope you enjoy the night and celebrate with us." },
+    { q: "What is the dress code?", for: "all",
+      a: "Formal. We would love you to feel comfortable, so wear whatever formal outfit you feel great in. We just ask that you avoid white." },
+    { q: "Do you have a wedding registry?", for: "all",
+      a: "We are so grateful to be celebrating with you, and your presence is more than enough. For those who have asked about gifts, we won't be having a traditional registry. Instead, there will be a wishing well on the day, where you can contribute by cash or bank transfer." },
+    { q: "Who should I contact if I have questions?", for: "all",
+      a: "Please feel free to message either one of us directly!" }
   ],
   // Photos: put image files in the "photos" folder with these names.
   // Until a photo exists, a neat placeholder shows instead.
   photos: {
     countdown: "photos/countdown.jpg",
-    venue:     "photos/venue.jpg",
-    reception: "photos/reception.jpg",
     booth1:    "photos/booth1.jpg",
     booth2:    "photos/booth2.jpg",
     booth3:    "photos/booth3.jpg"
@@ -503,6 +561,89 @@ function offsetZone(iso){ // show the date as it is at the venue, not the guest'
 const fmt = o => new Intl.DateTimeFormat("en-AU",{...tzOpts,...o}).formatToParts(start).reduce((a,p)=>(a[p.type]=p.value,a),{});
 const d = fmt({day:"2-digit",month:"2-digit",year:"numeric",weekday:"long"});
 const longD = new Intl.DateTimeFormat("en-AU",{...tzOpts,weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(start);
+
+/* ---------- Korean translation ----------
+   English text on the left, Korean on the right. Ask Claude to change any line. */
+const KO = {
+  "you are warmly invited": "소중한 분들을 초대합니다",
+  "Tap the envelope": "봉투를 눌러주세요",
+  "are getting married": "결혼합니다",
+  "enter password here": "비밀번호를 입력해 주세요",
+  "Please enter your password": "비밀번호를 입력해 주세요",
+  "Not quite. Try again": "비밀번호가 맞지 않아요. 다시 입력해 주세요",
+  "Welcome. Your details are below ↓": "환영합니다. 아래에서 자세한 내용을 확인해 주세요 ↓",
+  "Invited to the Ceremony": "예식에 초대합니다",
+  "Invited to the Ceremony & Reception": "예식과 피로연에 초대합니다",
+  "we would love you to join us": "함께해 주시면 큰 기쁨이 되겠습니다",
+  "Add to calendar": "캘린더에 추가",
+  "Google Calendar": "구글 캘린더",
+  "Apple / Outlook": "애플 / 아웃룩",
+  "Counting down the days": "결혼식까지 남은 시간",
+  "Days": "일", "Hours": "시간", "Minutes": "분", "Seconds": "초",
+  "Until we": "", "say I do": "서로에게 약속하는 그날까지",
+  "Until our": "", "forever begins": "우리의 영원이 시작되기까지",
+  "Program": "식순", "Ceremony Program": "예식 순서",
+  "Ceremony": "예식", "Photos": "사진 촬영", "Lunch": "점심 식사",
+  "Reception": "피로연", "Dinner": "저녁 식사", "Dance floor opens": "댄스 타임",
+  "Arrive from 12pm for a 12:30pm ceremony start": "낮 12시부터 입장하실 수 있으며, 예식은 12시 30분에 시작합니다",
+  "Food will be served from 6pm": "식사는 오후 6시부터 제공됩니다",
+  "Open Map": "지도 보기",
+  "Us, Lately": "요즘 우리", "Photobooth": "포토부스", "Print": "인화하기", "Print again": "다시 인화하기",
+  "Kindly Reply": "참석 여부 회신",
+  "Please let us know if you can join us for our ceremony.": "예식 참석 여부를 알려주세요.",
+  "Please let us know if you can join us for our ceremony and reception.": "예식과 피로연 참석 여부를 알려주세요.",
+  "Please reply by 25 January 2027": "2027년 1월 25일까지 회신 부탁드립니다",
+  "RSVP": "참석 회신", "RSVP opening soon": "회신 양식은 곧 열립니다",
+  "Q & A": "자주 묻는 질문",
+  "For all our guests who may have questions, please see the Q&A below first!": "궁금하신 점이 있으시면 아래 질문과 답변을 먼저 확인해 주세요!",
+  "Home": "홈", "Countdown": "카운트다운",
+  "When do we need to RSVP by?": "회신은 언제까지 해야 하나요?",
+  "Please RSVP by 25 January 2027 so we can finalise our numbers.": "인원 확정을 위해 2027년 1월 25일까지 회신 부탁드립니다.",
+  "Can I bring a plus one?": "동반인과 함께 가도 되나요?",
+  "If you would like to bring a plus one to our ceremony, please get in touch with us.": "예식에 동반인과 함께 오시고 싶으시면 저희에게 연락 주세요.",
+  "If you would like to bring a plus one to our ceremony, please get in touch with us. For the reception, space is limited, so we can only accommodate the guests named on your invitation. Your guests will appear under your name when you RSVP. Thank you for understanding.": "예식에 동반인과 함께 오시고 싶으시면 저희에게 연락 주세요. 피로연은 공간이 한정되어 있어 초대장에 이름이 적힌 분들만 모실 수 있습니다. 회신하실 때 함께 초대된 분들의 이름이 표시됩니다. 너그러운 양해 부탁드립니다.",
+  "Are kids invited?": "아이들도 참석할 수 있나요?",
+  "Yes, little ones are very welcome at our ceremony.": "네, 아이들도 예식에 함께하실 수 있습니다.",
+  "Yes, little ones are very welcome at our ceremony. While we love your little ones, our reception will be an adults-only celebration. We hope you enjoy the night and celebrate with us.": "네, 아이들도 예식에 함께하실 수 있습니다. 아이들을 무척 사랑하지만, 피로연은 성인만 참석하는 자리로 준비했습니다. 즐거운 저녁 보내시며 함께 축하해 주세요.",
+  "What is the dress code?": "드레스 코드가 있나요?",
+  "Formal. We would love you to feel comfortable, so wear whatever formal outfit you feel great in. We just ask that you avoid white.": "포멀입니다. 편안하게 느끼시는 정장 차림이면 무엇이든 좋습니다. 다만 흰색 옷은 피해 주세요.",
+  "Do you have a wedding registry?": "선물 목록(레지스트리)이 있나요?",
+  "We are so grateful to be celebrating with you, and your presence is more than enough. For those who have asked about gifts, we won't be having a traditional registry. Instead, there will be a wishing well on the day, where you can contribute by cash or bank transfer.": "함께 축하해 주시는 것만으로도 충분히 감사합니다. 선물에 대해 물어봐 주신 분들께 말씀드리면, 따로 선물 목록은 준비하지 않았습니다. 대신 당일 위싱웰(축의함)을 마련해 두었으며, 현금 또는 계좌이체로 마음을 전하실 수 있습니다.",
+  "Who should I contact if I have questions?": "궁금한 점은 누구에게 문의하면 되나요?",
+  "Please feel free to message either one of us directly!": "저희 둘 중 누구에게든 편하게 연락 주세요!"
+};
+let LANG = localStorage.getItem("lang") === "ko" ? "ko" : "en";
+function T(en){
+  if(LANG !== "ko" || !en) return en;
+  if(en in KO) return KO[en];
+  const m = en.match(/^(\d{1,2}):(\d\d) (AM|PM)$/);                 // times like 6:00 PM
+  if(m) return `${m[3]==="PM"?"오후":"오전"} ${m[1]}:${m[2]}`;
+  return en;
+}
+const DYNAMIC = "#qaList,#timeline,#tabs,#drawerNav,[data-fill],script,style,svg,#rsvpBtn,#printBtn,#pwErr,#unlockedNote,[data-lang-toggle]";
+const enText = new Map();
+function translateStatic(){
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode: n =>
+    n.parentElement.closest(DYNAMIC) || !n.nodeValue.trim() ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
+  let n; while((n = walk.nextNode())){
+    if(!enText.has(n)) enText.set(n, n.nodeValue);
+    const en = enText.get(n), key = en.trim().replace(/\s+/g," ");
+    n.nodeValue = LANG === "ko" && KO[key] !== undefined ? en.replace(en.trim(), KO[key]) : en;
+  }
+  const pw = document.getElementById("pw"); pw.placeholder = T("enter password here");
+  document.documentElement.lang = LANG;
+  document.querySelectorAll("[data-lang-toggle]").forEach(b => b.textContent = LANG === "ko" ? "English" : (b.classList.contains("lang-link") ? "한국어로 보기" : "한국어"));
+}
+function setLang(l){
+  LANG = l; localStorage.setItem("lang", l);
+  translateStatic(); fillAll();
+  const r = document.getElementById("rsvpBtn"); if(r.dataset.soon) r.textContent = T("RSVP opening soon"); else r.textContent = T("RSVP");
+  const pb = document.getElementById("printBtn"); pb.textContent = T(pb.textContent === "Print again" || pb.textContent === KO["Print again"] ? "Print again" : "Print");
+  const err = document.getElementById("pwErr"); err.textContent = "";
+  const note = document.getElementById("unlockedNote"); if(note.textContent) note.textContent = T("Welcome. Your details are below ↓");
+  if(GROUP){ buildQA(); buildTimeline(); document.querySelector("#timeline").classList.add("in"); buildNav(); }
+}
+const longKo = new Intl.DateTimeFormat("ko-KR",{timeZone: offsetZone(WEDDING.dateTime),year:"numeric",month:"long",day:"numeric",weekday:"long"}).format(new Date(WEDDING.dateTime));
 
 const fills = {
   name1: WEDDING.name1, name2: WEDDING.name2, name1Up: WEDDING.name1, name2Up: WEDDING.name2,
@@ -528,7 +669,8 @@ const groupText = {
 };
 function fillAll(){
   Object.assign(fills, groupText[GROUP] || {});
-  document.querySelectorAll("[data-fill]").forEach(el => el.textContent = fills[el.dataset.fill] ?? "");
+  fills.dateLong = LANG === "ko" ? longKo : longD;
+  document.querySelectorAll("[data-fill]").forEach(el => el.textContent = T(fills[el.dataset.fill] ?? ""));
 }
 fillAll();
 document.title = `${fills.namesShort} · You're Invited`;
@@ -566,25 +708,15 @@ loadPhotos(document);
 function drawWave(){} // page 2 no longer has the wavy border
 
 /* ---------- per-guest content ---------- */
-function buildEvents(){
-  const box = $("#events"); box.innerHTML = "";
-  WEDDING.guests[GROUP].events.forEach((key, i) => {
-    const ev = WEDDING.events[key];
-    if(i) box.insertAdjacentHTML("beforeend", '<div class="event-sep reveal">&amp;</div>');
-    const el = document.createElement("div"); el.className = "event reveal";
-    el.innerHTML = `<div class="label"></div><h3></h3><div class="when"></div><div class="place"></div><p></p>
-      <a class="btn-pill" target="_blank" rel="noopener">Open Map</a><div class="ph" data-label="Photo goes here"></div>`;
-    el.querySelector(".label").textContent = fills.dateLong;
-    el.querySelector("h3").textContent = ev.name;
-    el.querySelector(".when").textContent = ev.when;
-    el.querySelector(".place").textContent = ev.venue;
-    el.querySelector("p").textContent = ev.blurb;
-    el.querySelector("a").href = ev.mapLink;
-    el.querySelector(".ph").dataset.photo = ev.photo;
-    box.appendChild(el);
+const forGroup = it => it.for === "all" || (GROUP === "full" ? it.for === "reception" : it.for === "ceremony");
+function buildQA(){
+  const box = $("#qaList"); box.innerHTML = "";
+  WEDDING.qa.filter(forGroup).forEach(it => {
+    const el = document.createElement("div"); el.className = "qa-item reveal";
+    el.innerHTML = "<h3></h3><p></p>";
+    el.querySelector("h3").textContent = T(it.q); el.querySelector("p").textContent = T(it.a);
+    box.appendChild(el); io.observe(el);
   });
-  loadPhotos(box);
-  box.querySelectorAll(".reveal").forEach(el => io.observe(el));
 }
 function buildCalendar(){
   const z = t => t.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
@@ -596,12 +728,12 @@ function buildCalendar(){
   $("#ics").href = "data:text/calendar;charset=utf-8,"+encodeURIComponent(ics);
 }
 function applyGroup(g){
-  GROUP = g; fillAll(); buildEvents(); buildCalendar(); buildTimeline(); drawWave();
+  GROUP = g; fillAll(); buildQA(); buildCalendar(); buildNav(); buildTimeline(); drawWave();
 }
 $("#calBtn").addEventListener("click", () => $("#calMenu").classList.toggle("show"));
 (function(){
   const r = $("#rsvpBtn");
-  if(WEDDING.rsvpLink){ r.href = WEDDING.rsvpLink; } else { r.textContent = "RSVP opening soon"; r.removeAttribute("target"); r.style.pointerEvents="none"; r.style.opacity=".6"; }
+  if(WEDDING.rsvpLink){ r.href = WEDDING.rsvpLink; } else { r.textContent = T("RSVP opening soon"); r.dataset.soon = "1"; r.removeAttribute("target"); r.style.pointerEvents="none"; r.style.opacity=".6"; }
 })();
 
 /* ---------- countdown ---------- */
@@ -617,6 +749,7 @@ tick(); setInterval(tick, 1000);
 
 /* ---------- program timeline ---------- */
 const ICONS = {
+  lunch:'<path d="M10 44a22 22 0 0 1 44 0z"/><path d="M6 48h52"/><circle cx="32" cy="18" r="3"/><path d="M32 21v1"/><path d="M20 34a13 13 0 0 1 8-8"/>',
   glass:'<path d="M24 8h16l-2 16a6 6 0 0 1-12 0z"/><path d="M32 30v20M24 56h16"/><path d="M26 16h12"/><path d="M32 44c-6-2-10 2-6 4M32 44c6-2 10 2 6 4"/>',
   rings:'<circle cx="24" cy="36" r="13"/><circle cx="40" cy="32" r="13"/><path d="M36 14l4-6 4 6-4 4z"/>',
   cheers:'<path d="M14 12l10 3-3 13a5 5 0 0 1-9-3z"/><path d="M17 27l-3 16M9 42l10 3"/><path d="M50 12l-10 3 3 13a5 5 0 0 0 9-3z"/><path d="M47 27l3 16M55 42l-10 3"/><path d="M30 6l2-4M34 8l4-3M26 8l-4-3"/>',
@@ -626,20 +759,28 @@ const ICONS = {
   sparkle:'<path d="M32 8l4 14 14 4-14 4-4 14-4-14-14-4 14-4z"/><path d="M50 42l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M14 44l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/>'
 };
 function buildTimeline(){
-  const items = WEDDING.program.filter(it => it.for === "all" || (GROUP === "full" ? it.for === "reception" : it.for === "ceremony"));
-  const t = $("#timeline"), ROW = 150, n = items.length;
-  t.style.height = (n*ROW + 40) + "px";
+  const items = WEDDING.program.filter(forGroup);
+  const t = $("#timeline"), ROW = 150, BIG = 270;
+  const rows = items.map(it => it.place ? BIG : ROW);
+  const H = rows.reduce((a,b)=>a+b,0) + 40, pts = [];
+  t.style.height = H + "px";
   t.querySelectorAll(".t-dot,.t-text,.t-icon").forEach(e=>e.remove());
-  const H = n*ROW + 40, pts = [];
+  let top = 20;
   items.forEach((it,i) => {
-    const left = i%2===0, x = left?42:58, y = 20 + i*ROW + ROW/2;
+    const left = i%2===0, x = left?42:58, y = top + rows[i]/2; top += rows[i];
     pts.push([x,y]);
     const dot = document.createElement("div"); dot.className="t-dot";
     dot.style.cssText = `left:${x}%;top:${y}px;transition-delay:${.4+i*.45}s`; t.appendChild(dot);
     const tx = document.createElement("div"); tx.className="t-text";
     tx.innerHTML = `<div class="time"></div><div class="what"></div>`;
-    tx.querySelector(".time").textContent = it.time; tx.querySelector(".what").textContent = it.what;
-    tx.style.cssText = `top:${y}px;transition-delay:${.5+i*.45}s;` + (left ? `right:${100-x+5}%;text-align:right` : `left:${x+5}%;text-align:left`);
+    tx.querySelector(".time").textContent = T(it.time); tx.querySelector(".what").textContent = T(it.what);
+    if(it.place){
+      const pl = document.createElement("div"); pl.className = "place"; pl.textContent = it.place; tx.appendChild(pl);
+      const nt = document.createElement("div"); nt.className = "note"; nt.textContent = T(it.note || ""); tx.appendChild(nt);
+      const ev = WEDDING.events[it.map];
+      if(ev && ev.mapLink){ const a = document.createElement("a"); a.className = "btn-pill"; a.target = "_blank"; a.rel = "noopener"; a.href = ev.mapLink; a.textContent = T("Open Map"); tx.appendChild(a); }
+    }
+    tx.style.cssText = `top:${y}px;transition-delay:${.5+i*.45}s;` + (left ? `right:${100-x+5}%;text-align:right` : `left:${x+5}%;text-align:left`) + (it.place ? ";width:44%" : "");
     t.appendChild(tx);
     const ic = document.createElement("div"); ic.className="t-icon";
     ic.innerHTML = `<svg viewBox="0 0 64 64">${ICONS[it.icon]||ICONS.sparkle}</svg>`;
@@ -659,7 +800,7 @@ $("#printBtn").addEventListener("click", () => {
   well.style.setProperty("--strip-h", strip.offsetHeight + "px");
   if(well.classList.contains("printed")){ well.classList.remove("printed"); setTimeout(()=>well.classList.add("printed"), 450); }
   else well.classList.add("printed");
-  $("#printBtn").textContent = "Print again";
+  $("#printBtn").textContent = T("Print again");
 });
 
 /* ---------- password under the date on page 2 ---------- */
@@ -677,20 +818,64 @@ $("#printBtn").addEventListener("click", () => {
   gate.addEventListener("submit", async e => {
     e.preventDefault();
     const guess = pw.value.trim().toLowerCase();
-    if(!guess){ err.textContent = "Please enter your password"; shake(gate); return; }
+    if(!guess){ err.textContent = T("Please enter your password"); shake(gate); return; }
     const h = await sha(guess);
     const g = Object.keys(WEDDING.guests).find(k => WEDDING.guests[k].passwordHash === h);
-    if(!g){ err.textContent = "Not quite. Try again"; pw.value = ""; shake(gate); pw.focus(); return; }
+    if(!g){ err.textContent = T("Not quite. Try again"); pw.value = ""; shake(gate); pw.focus(); return; }
     err.textContent = ""; pw.blur();
     if(gate.classList.contains("done")) return;
     gate.classList.add("done");
     $("#details").hidden = false;
     applyGroup(g);
     const note = $("#unlockedNote");
-    note.textContent = "Welcome. Your details are below ↓"; note.classList.add("show");
+    note.textContent = T("Welcome. Your details are below ↓"); note.classList.add("show");
     setTimeout(() => $("#date").scrollIntoView({behavior:"smooth"}), 900);
   });
 })();
+
+/* ---------- top tabs + side menu ---------- */
+const NAV = [
+  { id: "date", label: "Home" },
+  { id: "countdown", label: "Countdown" },
+  { id: "program", label: "Program" },
+  { id: "booth", label: "Photobooth" },
+  { id: "rsvp", label: "RSVP" },
+  { id: "qa", label: "Q & A" }
+];
+function buildNav(){
+  const tabs = $("#tabs"), dn = $("#drawerNav");
+  tabs.innerHTML = ""; dn.innerHTML = "";
+  NAV.forEach(n => {
+    [tabs, dn].forEach(box => {
+      const a = document.createElement("a"); a.href = "#" + n.id; a.textContent = T(n.label); a.dataset.id = n.id;
+      a.addEventListener("click", e => { e.preventDefault(); document.body.classList.remove("menu-open");
+        const sec = document.getElementById(n.id); window.scrollTo({top: sec.getBoundingClientRect().top + scrollY - 53, behavior: "smooth"}); });
+      box.appendChild(a);
+    });
+  });
+  navActive = null; updateNav();
+}
+let navActive = null;
+function updateNav(){
+  if(!GROUP) return;
+  const nav = $("#topnav");
+  nav.classList.toggle("show", $("#date").getBoundingClientRect().top < 120);
+  let cur = NAV[0].id;
+  NAV.forEach(n => { if(document.getElementById(n.id).getBoundingClientRect().top < window.innerHeight * .4) cur = n.id; });
+  if(window.innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = NAV[NAV.length-1].id;
+  if(cur === navActive) return; navActive = cur;
+  document.querySelectorAll("#tabs a, #drawerNav a").forEach(a => a.classList.toggle("active", a.dataset.id === cur));
+  const tabs = $("#tabs"), act = tabs.querySelector("a.active");
+  if(act) tabs.scrollTo({left: act.offsetLeft - tabs.clientWidth/2 + act.offsetWidth/2, behavior: "smooth"});
+}
+window.addEventListener("scroll", updateNav, {passive: true});
+$("#menuBtn").addEventListener("click", () => document.body.classList.add("menu-open"));
+$("#menuClose").addEventListener("click", () => document.body.classList.remove("menu-open"));
+$("#drawerShade").addEventListener("click", () => document.body.classList.remove("menu-open"));
+
+document.querySelectorAll("[data-lang-toggle]").forEach(b => b.addEventListener("click", () => setLang(LANG === "ko" ? "en" : "ko")));
+translateStatic();
+if(LANG === "ko") setLang("ko");
 
 /* ---------- reveal on scroll ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.18});
