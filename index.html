@@ -355,7 +355,7 @@
 
 <script>
 /* Always show the newest version: if the phone kept an old copy, reload once. */
-const BUILD = "2026-12-13n";
+const BUILD = "2026-12-13o";
 (function(){
   if(sessionStorage.getItem("checked-" + BUILD)) return;
   sessionStorage.setItem("checked-" + BUILD, "1");
@@ -376,8 +376,7 @@ const WEDDING = {
   name2: "Fiona",
   // Date and start time. Keep this exact format: YYYY-MM-DDTHH:MM:SS
   // then your time zone (+11:00 is Sydney in summer, +10:00 in winter).
-  dateTime: "2027-08-28T15:00:00+10:00",
-  endTime:  "2027-08-28T23:00:00+10:00",
+  dateTime: "2027-08-28T12:00:00+10:00",
   message: "You didn't receive this invitation by chance. On this special day, we truly hope you'll be with us.",
   rsvpLink: "",                 // paste your Google Form link here
   rsvpBy: "Please reply by 1 July 2027",
@@ -386,7 +385,7 @@ const WEDDING = {
   // Passwords are stored scrambled so they can't be read from the page. Ask Claude to change them.
   guests: {
     ceremony: { passwordHash: "43433e85eb8e30a813acbacfd29b35d3c9585d1c7a902f34c6610905c8bed461",
-                events: ["ceremony"], endTime: "2027-08-28T16:30:00+10:00" },
+                events: ["ceremony"], endTime: "2027-08-28T15:00:00+10:00" },
     full:     { passwordHash: "c2f35163c39b6d3f75fc0954c79ab2540cba590ebdaa6764c32bfc138f1f2583",
                 events: ["ceremony", "reception"], endTime: "2027-08-28T23:00:00+10:00" }
   },
@@ -395,20 +394,20 @@ const WEDDING = {
   events: {
     ceremony: {
       name: "The Ceremony",
-      when: "3:00 PM – 4:30 PM",
-      venue: "The Gardens Estate, Sydney",
-      blurb: "Under the old fig trees on the garden lawn, where we'll say our vows surrounded by the people we love.",
-      dress: "Dress code: garden formal",
-      mapLink: "https://maps.google.com/?q=Royal+Botanic+Garden+Sydney",
+      when: "12:00 PM",
+      venue: "St Stephen's, Willoughby",
+      blurb: "Join us as we say our vows, followed by photos and lunch together.",
+      dress: "Dress code: formal",
+      mapLink: "https://www.google.com/maps/search/?api=1&query=St+Stephen%27s+Church+Willoughby+NSW",
       photo: "venue"
     },
     reception: {
       name: "The Reception",
-      when: "5:00 PM – 11:00 PM",
-      venue: "The Glasshouse, The Gardens Estate",
-      blurb: "Cocktails at golden hour, then dinner, speeches and dancing late into the night.",
-      dress: "Dress code: black tie optional",
-      mapLink: "https://maps.google.com/?q=Royal+Botanic+Garden+Sydney",
+      when: "From 6:00 PM",
+      venue: "Three Blue Ducks, Rosebery",
+      blurb: "An evening of dinner, celebration and dancing.",
+      dress: "Dress code: formal",
+      mapLink: "https://www.google.com/maps/search/?api=1&query=Three+Blue+Ducks+Rosebery+NSW",
       photo: "reception"
     }
   },
@@ -416,14 +415,12 @@ const WEDDING = {
   // Program. "for" says who sees each line:
   //   "all" = everyone, "ceremony" = ceremony-only guests, "reception" = ceremony + reception guests
   program: [
-    { time: "3:00 PM",  what: "Guests arrive",        icon: "glass",   for: "all" },
-    { time: "3:30 PM",  what: "Ceremony",             icon: "rings",   for: "all" },
-    { time: "4:00 PM",  what: "Photos & congrats",    icon: "camera",  for: "all" },
-    { time: "4:30 PM",  what: "Thank you & farewell", icon: "sparkle", for: "ceremony" },
-    { time: "5:00 PM",  what: "Cocktail hour",        icon: "cheers",  for: "reception" },
-    { time: "6:30 PM",  what: "Wedding dinner",       icon: "plate",   for: "reception" },
-    { time: "8:30 PM",  what: "First dance",          icon: "music",   for: "reception" },
-    { time: "11:00 PM", what: "Sparkler send-off",    icon: "sparkle", for: "reception" }
+    { time: "12:00 PM", what: "Ceremony",          icon: "rings",  for: "all" },
+    { time: "1:00 PM",  what: "Photos",            icon: "camera", for: "all" },
+    { time: "1:30 PM",  what: "Lunch",             icon: "glass",  for: "all" },
+    { time: "6:00 PM",  what: "Reception",         icon: "cheers", for: "reception" },
+    { time: "6:30 PM",  what: "Dinner",            icon: "plate",  for: "reception" },
+    { time: "9:00 PM",  what: "Dance floor opens", icon: "music",  for: "reception" }
   ],
   // Photos: put image files in the "photos" folder with these names.
   // Until a photo exists, a neat placeholder shows instead.
