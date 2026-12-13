@@ -65,8 +65,6 @@
   .env-front .b{clip-path:polygon(0 100%,50% 44%,100% 100%);background:var(--tex),var(--fib),linear-gradient(0deg,rgba(120,84,46,.2),transparent 45%),#e6d7ba;filter:drop-shadow(0 -1px 0 rgba(110,80,48,.3))}
   .flap{position:absolute;left:0;right:0;top:0;height:56%;z-index:3;transform-origin:top center;transition:transform .8s cubic-bezier(.5,0,.3,1),z-index 0s .4s;transform-style:preserve-3d}
   .flap i{position:absolute;inset:0;background:var(--tex),var(--fib),linear-gradient(180deg,rgba(120,84,46,.16),transparent 35%),#e5d5b7;clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 2px 2px rgba(70,45,20,.22))}
-  .twine{position:absolute;left:50%;top:-2%;bottom:-2%;width:7px;margin-left:-3.5px;z-index:4;border-radius:3px;background:repeating-linear-gradient(-55deg,#b89a72 0 3px,#8f7250 3px 5px,#c9ad85 5px 7px);box-shadow:0 1px 2px rgba(60,40,20,.35);transition:opacity .4s}
-  .envelope.cut .twine{opacity:0}
   .seal{position:absolute;left:50%;top:50%;width:18%;z-index:5;aspect-ratio:1;transform:translate(-50%,-50%);isolation:isolate;display:grid;place-items:center;
     border-radius:53% 47% 51% 45% / 47% 53% 46% 54%;
     background:radial-gradient(circle at 30% 26%,#fdf7f2 0,#f1e4da 28%,#e6d3c6 62%,#d7c0b1 100%);
@@ -126,10 +124,10 @@
 
   /* ---------- 1. wavy invite ---------- */
   #invite{min-height:100vh;display:grid;place-items:center;padding:4rem 1.2rem;overflow:hidden;
-    background:linear-gradient(rgba(239,230,214,.80),rgba(239,230,214,.86)),url(photos/envelope-bg.jpg?v=tulips) center/cover}
+    background:linear-gradient(rgba(168,160,112,.50),rgba(150,142,96,.58)),url(photos/envelope-bg.jpg?v=tulips) center/cover}
   .hero{color:var(--wine);text-align:center}
-  .hero-name{font-family:var(--serif);font-weight:500;font-size:clamp(3.6rem,19vw,7rem);line-height:.92;letter-spacing:.01em;text-transform:uppercase}
-  .hero-and{font-size:clamp(2.8rem,14vw,5rem);line-height:.8;margin:.02em 0 .08em;color:#4a3a2c}
+  .hero-name{font-family:var(--serif);font-weight:500;font-size:clamp(3rem,15.5vw,5.6rem);line-height:.92;letter-spacing:.01em;text-transform:uppercase}
+  .hero-and{font-size:clamp(2.4rem,11.5vw,4.2rem);line-height:.8;margin:.02em 0 .08em;color:#4a3a2c}
   .married{font-size:clamp(1.35rem,5.4vw,1.75rem);margin:1.8rem 0 .1rem;color:#5e4a3c}
   .bigdate{font-style:italic;font-size:clamp(1.35rem,5.4vw,1.7rem);letter-spacing:.04em;color:#5e4a3c}
 
@@ -226,7 +224,6 @@
       <div class="letter"><div><div class="script" data-fill="namesShort"></div><div class="caps" data-fill="dateDots"></div><div class="caps for" data-fill="inviteFor"></div></div></div>
       <div class="env-front"><i class="l"></i><i class="r"></i><i class="b"></i></div>
       <div class="flap"><i></i></div>
-      <div class="twine"></div>
       <div class="seal" aria-hidden="true">
         <svg viewBox="0 0 100 100">
           <defs>
@@ -358,7 +355,7 @@
 
 <script>
 /* Always show the newest version: if the phone kept an old copy, reload once. */
-const BUILD = "2026-12-13m";
+const BUILD = "2026-12-13n";
 (function(){
   if(sessionStorage.getItem("checked-" + BUILD)) return;
   sessionStorage.setItem("checked-" + BUILD, "1");
