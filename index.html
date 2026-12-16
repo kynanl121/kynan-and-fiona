@@ -244,7 +244,8 @@
   .print-btn:active{opacity:.7}
 
   /* ---------- 7. rsvp ---------- */
-  #rsvp .badge{display:none}
+  #rsvp .badge,#date .badge{display:none}
+  .qa-item p{white-space:pre-line}
   #rsvp p{color:var(--soft);font-size:1.2rem}
   #rsvp .deadline{margin-top:.6rem;font-style:italic}
   /* ---------- 4. bible verse ---------- */
@@ -481,7 +482,7 @@
 
 <script>
 /* Always show the newest version: if the phone kept an old copy, reload once. */
-const BUILD = "2026-12-17c";
+const BUILD = "2026-12-17d";
 (function(){
   if(sessionStorage.getItem("checked-" + BUILD)) return;
   sessionStorage.setItem("checked-" + BUILD, "1");
@@ -563,6 +564,10 @@ const WEDDING = {
       a: "Formal. We would love you to feel comfortable, so wear whatever formal outfit you feel great in. We just ask that you avoid white." },
     { q: "Do you have a wedding registry?", for: "all",
       a: "We are so grateful to be celebrating with you, and your presence is more than enough. For those who have asked about gifts, we won't be having a traditional registry. Instead, there will be a wishing well on the day, where you can contribute by cash or bank transfer." },
+    { q: "Where can I park?", for: "ceremony",
+      a: "Ceremony: There will be limited parking on site, reserved for the bridal party, those serving, families with children and the elderly. Please find free street parking near the church." },
+    { q: "Where can I park?", for: "reception",
+      a: "Ceremony: There will be limited parking on site, reserved for the bridal party, those serving, families with children and the elderly. Please find free street parking near the church.\nReception: There is plenty of street parking nearby, as well as parking lots." },
     { q: "Who should I contact if I have questions?", for: "all",
       a: "Please feel free to message either one of us directly!" }
   ],
@@ -638,6 +643,9 @@ const KO = {
   "Formal. We would love you to feel comfortable, so wear whatever formal outfit you feel great in. We just ask that you avoid white.": "포멀입니다. 편안하게 느끼시는 정장 차림이면 무엇이든 좋습니다. 다만 흰색 옷은 피해 주세요.",
   "Do you have a wedding registry?": "선물 목록(레지스트리)이 있나요?",
   "We are so grateful to be celebrating with you, and your presence is more than enough. For those who have asked about gifts, we won't be having a traditional registry. Instead, there will be a wishing well on the day, where you can contribute by cash or bank transfer.": "함께 축하해 주시는 것만으로도 충분히 감사합니다. 선물에 대해 물어봐 주신 분들께 말씀드리면, 따로 선물 목록은 준비하지 않았습니다. 대신 당일 위싱웰(축의함)을 마련해 두었으며, 현금 또는 계좌이체로 마음을 전하실 수 있습니다.",
+  "Where can I park?": "주차는 어디에 하면 되나요?",
+  "Ceremony: There will be limited parking on site, reserved for the bridal party, those serving, families with children and the elderly. Please find free street parking near the church.": "예식: 성당 내 주차 공간은 한정되어 있어 웨딩 파티, 봉사자, 아이가 있는 가족, 어르신들을 위해 마련되어 있습니다. 성당 근처의 무료 길거리 주차를 이용해 주세요.",
+  "Ceremony: There will be limited parking on site, reserved for the bridal party, those serving, families with children and the elderly. Please find free street parking near the church.\nReception: There is plenty of street parking nearby, as well as parking lots.": "예식: 성당 내 주차 공간은 한정되어 있어 웨딩 파티, 봉사자, 아이가 있는 가족, 어르신들을 위해 마련되어 있습니다. 성당 근처의 무료 길거리 주차를 이용해 주세요.\n피로연: 주변에 길거리 주차 공간과 주차장이 넉넉히 있습니다.",
   "Who should I contact if I have questions?": "궁금한 점은 누구에게 문의하면 되나요?",
   "Please feel free to message either one of us directly!": "저희 둘 중 누구에게든 편하게 연락 주세요!"
 };
