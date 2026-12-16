@@ -7,7 +7,7 @@
 <meta name="description" content="A wedding invitation. Tap the envelope to open.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Carattere&family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Carattere&family=Pinyon+Script&family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --ivory:#efe6d6;
@@ -221,6 +221,27 @@
   .strip .cap .cap-name{font-size:.82rem;letter-spacing:.12em}
   .strip .cap .cap-and{font-size:.85rem}
   .strip .cap small{font-size:.46rem;letter-spacing:.18em;margin-top:.3rem}
+  /* photobooth v5: chrome frame + sloped walls, strip drops from the top (no slot) */
+  .booth-frame{width:min(60vw,230px);padding:12px;border-radius:2px;
+    background:linear-gradient(135deg,#f2f2f0 0%,#a8a7a3 18%,#e4e4e1 34%,#7a7976 52%,#c9c8c5 68%,#f0f0ee 80%,#8e8d8a 100%);
+    box-shadow:0 18px 34px rgba(30,25,22,.38),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.3)}
+  .booth-recess{min-height:0;aspect-ratio:1/2.05;padding:0;border-radius:0;border:12px solid;border-color:#5f5e5b #9d9c98 #d6d5d2 #85847f;
+    background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,transparent 1px 3px),linear-gradient(180deg,#8a8985 0%,#b9b8b4 30%,#c9c8c4 70%,#b0afab 100%);
+    box-shadow:0 0 0 2px #2b2a28,inset 0 10px 14px rgba(0,0,0,.35)}
+  .booth-recess::after,.slot{display:none}
+  .strip-well,.strip-well.printed{position:absolute;inset:0;width:auto;height:auto;margin:0;overflow:hidden;transition:none}
+  .strip{left:24%;right:24%;top:0;bottom:auto;padding:5px 5px 0;transform:translateY(-105%);box-shadow:0 6px 10px rgba(0,0,0,.35)}
+  .strip-well.printed .strip{animation:stripfall 2.2s cubic-bezier(.55,0,.8,.4) forwards}
+  @keyframes stripfall{0%{transform:translateY(-105%) rotate(0)}72%{transform:translateY(var(--drop,200px)) rotate(-1deg)}84%{transform:translateY(calc(var(--drop,200px) - 7px)) rotate(-2.4deg)}100%{transform:translateY(var(--drop,200px)) rotate(-2deg)}}
+  .strip .ph{margin-bottom:4px}
+  .strip .cap .cap-name{font-size:.62rem;letter-spacing:.1em}
+  .strip .cap .cap-and{font-size:.7rem}
+  .strip .cap small{font-size:.4rem;letter-spacing:.12em}
+  .booth-title .bt-script{font-family:'Pinyon Script',cursive;font-size:clamp(2.6rem,11vw,3.4rem);margin-top:-.12em}
+  /* ring photos as backgrounds */
+  section#rsvp{background:linear-gradient(rgba(42,28,29,.55),rgba(42,28,29,.68)),url(photos/ring-dinner.jpg) center 62%/cover}
+  #rsvp::before{content:none}
+  section#date{background:linear-gradient(rgba(239,230,214,.74),rgba(239,230,214,.84)),url(photos/ring-linen.jpg) center 30%/cover}
   .print-btn{margin-top:1.8rem;padding:.85rem 2.2rem;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:600;letter-spacing:.28em;font-size:.76rem;text-transform:uppercase;transition:background .3s,color .3s}
   @media (hover:hover){.print-btn:hover{background:var(--ink);color:var(--ivory)}}
   .print-btn:active{opacity:.7}
@@ -814,7 +835,7 @@ function buildTimeline(){
 
 /* ---------- photobooth ---------- */
 (function(){ // strip prints by itself the first time the photobooth comes into view
-  const io2 = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ io2.disconnect(); setTimeout(()=>$("#printBtn").click(), 500); } }), {threshold:.35});
+  const io2 = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ io2.disconnect(); setTimeout(()=>{ const w=$("#well"), st=$("#strip"); w.style.setProperty("--drop", Math.max(0, w.clientHeight - st.offsetHeight - 6) + "px"); $("#printBtn").click(); }, 500); } }), {threshold:.35});
   io2.observe(document.querySelector(".booth-frame"));
 })();
 $("#printBtn").addEventListener("click", () => {
