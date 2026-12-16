@@ -182,7 +182,9 @@
   /* ---------- 6. photobooth ---------- */
   #booth{background:var(--ivory)}
   .booth{max-width:380px;margin:0 auto}
-  .booth .script{font-size:3rem;color:var(--ink)}
+  .booth-title{margin:0 0 1.8rem;font-weight:400;line-height:1}
+  .booth-title .bt-caps{display:block;font-family:var(--caps);font-size:clamp(1.9rem,8.5vw,2.6rem);letter-spacing:.04em;text-transform:uppercase;color:var(--ink);font-weight:400}
+  .booth-title .bt-script{display:block;font-size:clamp(3rem,13vw,4rem);color:var(--wine);margin-top:-.22em;opacity:.9}
   .booth .caps{font-size:.72rem;margin:.1rem 0 1.6rem;font-weight:600;color:var(--soft)}
   .booth-frame{width:min(80vw,320px);margin:0 auto;padding:11px;border-radius:3px;
     background:linear-gradient(150deg,#c9c8c5 0%,#7d7c79 14%,#b4b3b0 28%,#5c5b58 46%,#9d9c99 60%,#c2c1be 72%,#686764 88%,#a9a8a5 100%);
@@ -197,8 +199,8 @@
   .strip-well{position:relative;width:64%;margin:0 auto;z-index:1;height:0;overflow:hidden;transition:height 3.2s steps(16,end)}
   .strip-well.printed{height:var(--strip-h,520px)}
   .strip{position:absolute;left:0;right:0;bottom:0;background:#f3f2ef;padding:10px 10px 0;box-shadow:0 8px 14px rgba(0,0,0,.35);color:var(--ink)}
-  .strip .ph img{filter:grayscale(1) contrast(1.05)}
-  .strip .ph{aspect-ratio:4/3;margin-bottom:8px}
+  .strip .ph img{width:100%;height:100%;object-fit:cover}
+  .strip .ph{aspect-ratio:1/1;margin-bottom:8px}
   .strip .cap{padding:.4rem 0 .9rem}
   .strip .cap .cap-name{font-family:var(--caps);font-weight:500;font-size:1.55rem;letter-spacing:.14em;line-height:1;color:#33302d;text-transform:uppercase}
   .strip .cap .cap-and{font-size:1.5rem;line-height:.9;color:#33302d;margin:.1rem 0}
@@ -208,7 +210,7 @@
   .strip .cap small{display:block;font-size:.7rem;letter-spacing:.25em;color:var(--soft)}
   /* narrow, tall booth (like a real photo-strip machine) */
   .booth-frame{width:min(50vw,196px);padding:13px}
-  .booth-recess{min-height:420px;padding-top:22px}
+  .booth-recess{min-height:500px;padding-top:22px}
   .booth-recess::after{height:16px}
   .slot{left:14%;right:14%;top:9px;height:6px}
   .strip-well{width:70%}
@@ -422,8 +424,7 @@
 <!-- ================= 6. PHOTOBOOTH ================= -->
 <section id="booth">
   <div class="booth reveal">
-    <div class="script">Us, Lately</div>
-    <div class="caps">Photobooth</div>
+    <h2 class="booth-title"><span class="bt-caps">We are getting</span><span class="bt-script script">Married</span></h2>
     <div class="booth-frame"><div class="booth-recess">
     <div class="slot"></div>
     <div class="strip-well" id="well">
@@ -435,7 +436,7 @@
       </div>
     </div>
     </div></div>
-    <button class="print-btn" id="printBtn" type="button">Print</button>
+    <button class="print-btn" id="printBtn" type="button" hidden>Print</button>
   </div>
 </section>
 
@@ -604,7 +605,7 @@ const KO = {
   "Arrive from 12pm for a 12:30pm ceremony start": "낮 12시부터 입장하실 수 있으며, 예식은 12시 30분에 시작합니다",
   "Food will be served from 6pm": "식사는 오후 6시부터 제공됩니다",
   "Open Map": "지도 보기",
-  "Us, Lately": "요즘 우리", "Photobooth": "포토부스", "Print": "인화하기", "Print again": "다시 인화하기",
+  "Us, Lately": "요즘 우리", "We are getting": "우리,", "Married": "결혼합니다", "Photobooth": "포토부스", "Print": "인화하기", "Print again": "다시 인화하기",
   "Kindly Reply": "참석 여부 회신",
   "Please let us know if you can join us for our ceremony.": "예식 참석 여부를 알려주세요.",
   "Please let us know if you can join us for our ceremony and reception.": "예식과 피로연 참석 여부를 알려주세요.",
@@ -699,7 +700,7 @@ function loadPhotos(root){ root.querySelectorAll("[data-photo]").forEach(box => 
   if(box.closest("#countdown")) $("#countdown").classList.add("empty-photo");
   if(!src) return;
   const img = new Image();
-  img.alt = ""; img.loading = "lazy";
+  img.alt = "";
   img.onload = () => { box.classList.remove("empty"); box.appendChild(img); if(box.closest("#countdown")) $("#countdown").classList.remove("empty-photo"); };
   img.src = src;
 }); }
@@ -812,6 +813,10 @@ function buildTimeline(){
 }
 
 /* ---------- photobooth ---------- */
+(function(){ // strip prints by itself the first time the photobooth comes into view
+  const io2 = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ io2.disconnect(); setTimeout(()=>$("#printBtn").click(), 500); } }), {threshold:.35});
+  io2.observe(document.querySelector(".booth-frame"));
+})();
 $("#printBtn").addEventListener("click", () => {
   const well = $("#well"), strip = $("#strip");
   well.style.setProperty("--strip-h", strip.offsetHeight + "px");
