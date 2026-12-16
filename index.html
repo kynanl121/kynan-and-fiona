@@ -231,29 +231,21 @@
   .booth-recess::after,.slot{display:none}
   .strip-well,.strip-well.printed{position:absolute;inset:0;width:auto;height:auto;margin:0;overflow:hidden;transition:none}
   .strip{left:24%;right:24%;top:0;bottom:auto;padding:5px 5px 0;transform:translateY(-105%);box-shadow:0 6px 10px rgba(0,0,0,.35)}
-  .strip-well.printed .strip{animation:stripfall 2.2s cubic-bezier(.55,0,.8,.4) forwards}
-  @keyframes stripfall{0%{transform:translateY(-105%) rotate(0)}72%{transform:translateY(var(--drop,200px)) rotate(-1deg)}84%{transform:translateY(calc(var(--drop,200px) - 7px)) rotate(-2.4deg)}100%{transform:translateY(var(--drop,200px)) rotate(-2deg)}}
+  .strip-well.printed .strip{animation:stripfall 4.2s steps(22,end) forwards}
+  @keyframes stripfall{from{transform:translateY(-105%)}to{transform:translateY(var(--drop,200px))}}
   .strip .ph{margin-bottom:4px}
   .strip .cap .cap-name{font-size:.62rem;letter-spacing:.1em}
   .strip .cap .cap-and{font-size:.7rem}
   .strip .cap small{font-size:.4rem;letter-spacing:.12em}
   .booth-title .bt-script{font-family:'Pinyon Script',cursive;font-size:clamp(2.6rem,11vw,3.4rem);margin-top:-.12em}
   /* ring photos as backgrounds */
-  section#rsvp{background:linear-gradient(rgba(42,28,29,.55),rgba(42,28,29,.68)),url(photos/ring-dinner.jpg) center 62%/cover}
-  #rsvp::before{content:none}
   .print-btn{margin-top:1.8rem;padding:.85rem 2.2rem;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:600;letter-spacing:.28em;font-size:.76rem;text-transform:uppercase;transition:background .3s,color .3s}
   @media (hover:hover){.print-btn:hover{background:var(--ink);color:var(--ivory)}}
   .print-btn:active{opacity:.7}
 
   /* ---------- 7. rsvp ---------- */
-  #rsvp{--ink:#e8dfd1;color:#e8dfd1;background:#4a3032;padding:5rem 1.6rem}
-  #rsvp::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/></svg>")}
-  #rsvp .wrap{position:relative;max-width:460px;margin:0 auto}
-  #rsvp h2.script{color:#efe6d8}
   #rsvp .badge{display:none}
-  #rsvp p{color:#d9cdbd;font-size:1.2rem}
-  #rsvp .btn-line{background:#e8dfd1;color:#4a3032;border-color:#e8dfd1}
-  #rsvp .btn-line[data-soon]{opacity:.85!important;background:transparent;color:#e8dfd1}
+  #rsvp p{color:var(--soft);font-size:1.2rem}
   #rsvp .deadline{margin-top:.6rem;font-style:italic}
   /* ---------- 4. bible verse ---------- */
   #verse{background:var(--ivory);padding:5rem 1.6rem}
@@ -489,7 +481,7 @@
 
 <script>
 /* Always show the newest version: if the phone kept an old copy, reload once. */
-const BUILD = "2026-12-17a";
+const BUILD = "2026-12-17b";
 (function(){
   if(sessionStorage.getItem("checked-" + BUILD)) return;
   sessionStorage.setItem("checked-" + BUILD, "1");
