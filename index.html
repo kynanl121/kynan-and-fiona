@@ -241,7 +241,6 @@
   /* ring photos as backgrounds */
   section#rsvp{background:linear-gradient(rgba(42,28,29,.55),rgba(42,28,29,.68)),url(photos/ring-dinner.jpg) center 62%/cover}
   #rsvp::before{content:none}
-  section#date{background:linear-gradient(rgba(239,230,214,.74),rgba(239,230,214,.84)),url(photos/ring-linen.jpg) center 30%/cover}
   .print-btn{margin-top:1.8rem;padding:.85rem 2.2rem;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:600;letter-spacing:.28em;font-size:.76rem;text-transform:uppercase;transition:background .3s,color .3s}
   @media (hover:hover){.print-btn:hover{background:var(--ink);color:var(--ivory)}}
   .print-btn:active{opacity:.7}
@@ -490,7 +489,7 @@
 
 <script>
 /* Always show the newest version: if the phone kept an old copy, reload once. */
-const BUILD = "2026-12-14g";
+const BUILD = "2026-12-17a";
 (function(){
   if(sessionStorage.getItem("checked-" + BUILD)) return;
   sessionStorage.setItem("checked-" + BUILD, "1");
